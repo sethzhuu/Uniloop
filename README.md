@@ -8,7 +8,8 @@ UniLoop is a responsive, front-end prototype for student car sharing around Athe
 - **GitHub Pages:** Publish the repository root as the Pages source.
 
 The Google Fonts stylesheet is optional; system sans-serif fallbacks keep the app usable without a network connection. Demo account, university, stars, trip history, and walkthrough preferences are saved in browser `localStorage`. Use **Reset Demo Data** in Profile to restore the initial demo.
-
+OR
+Open URL:https://uniloop-ruddy.vercel.app
 ## V2 changelog
 
 - Added prominent parking rules, penalties, a navigation Rules entry, and mandatory parking-rule consent before unlocking a reserved car.
