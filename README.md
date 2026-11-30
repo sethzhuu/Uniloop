@@ -1,17 +1,29 @@
-UniLoop is a responsive, front-end web prototype for a campus-based car-sharing service, designed specifically for the Athens University of Economics and Business (AUEB) Patission campus. Built entirely with vanilla HTML, CSS, and JavaScript, it simulates the complete user journey of a modern mobility app without relying on external UI frameworks or mapping libraries.
+# UniLoop Athens
 
-The application demonstrates a polished, mobile-first user interface that transitions seamlessly to desktop environments. It allows users to discover available vehicles, filter by preferences, and experience a simulated reservation and driving flow.
+UniLoop is a responsive, front-end prototype for student car sharing around Athens universities. It uses plain HTML, CSS, and JavaScript; there is no build step or framework.
 
-Custom CSS Map Engine: An interactive, visually distinct map built entirely with CSS shapes, gradients, and absolute positioning, featuring recognizable campus landmarks (Main Building, Victoria Station, Pedion tou Areos).
+## Run the app
 
-Vehicle Discovery & Filtering: Users can search for specific cars or locations using the search bar (accessible via ⌘ K), and filter the fleet by "Electric" or "Available" (based on simulated battery levels).
+- **Local:** Open `index.html` directly in a modern browser. The app uses relative `styles.css` and `script.js` files and works from `file://`.
+- **GitHub Pages:** Publish the repository root as the Pages source.
 
-Simulated Booking Flow: Includes a 10-minute reservation countdown timer, an active trip dashboard with live cost calculation, and up to 10 cumulative minutes of temporary parking per rental. During temporary parking the vehicle remains locked and assigned to the renter, billing continues, and a countdown shows the remaining allowance. The return flow gates completion on an allowed public-street parking selection, a required photo, a belongings checklist, and a simulated lock confirmation. Optional demo reward points show their star award and extra walking distance; the final demo receipt records the selected return details.
+The Google Fonts stylesheet is optional; system sans-serif fallbacks keep the app usable without a network connection. Demo account, university, stars, trip history, and walkthrough preferences are saved in browser `localStorage`. Use **Reset Demo Data** in Profile to restore the initial demo.
 
-Return-flow limitation: The prototype has no live geofence, image review, vehicle lock, billing, account restriction, or appeal service. Parking selection and locking are simulated, and the photo is only checked for being an image file. The interface explicitly discloses these limitations; production enforcement and violation handling require trusted backend and vehicle-service integrations.
+## V2 changelog
 
-User Profile & Gamification: Tracks simulated ride history and total distance driven; awards +10 stars only when a demo reward point is selected during return.
+- Added prominent parking rules, penalties, a navigation Rules entry, and mandatory parking-rule consent before unlocking a reserved car.
+- Added a six-screen first-visit coach-mark tour, Skip Tour controls, and a header button to replay it.
+- Upgraded return with a simulated GPS zone toggle, blocked restricted-zone completion, an AI-recommended drop-off bonus, photo preview/retake, and photo confirmation.
+- Added automatic +10-star credit for an eligible return, a reward explainer, and working 50-star redemption for a €2 ride discount or five-minute waitlist priority.
+- Added university student demo/sign-in onboarding, Athens university selection, working map zoom, vehicle filters, and price/battery sorting.
+- Persisted student demo state, rewards, ride history, and tour preferences.
+- Split the app into `index.html`, `styles.css`, and `script.js` for direct local and GitHub Pages use.
 
-Responsive Architecture: Adapts to any screen size, utilizing a side-panel layout on desktop and a native-feeling bottom-sheet/bottom-navigation paradigm on mobile devices.
+## Demo behavior and core rules
 
-Built-in Localization: Includes an internal dictionary structure supporting multiple languages, defaulting to Greek (el) for the local Athens market.
+- UniLoop is presented as a student-only service. Sign-in checks an academic email for the selected university in the browser; this is a demo check, not real identity verification.
+- Reservations hold a vehicle for 10 minutes.
+- Temporary parking is limited to 10 cumulative minutes per ride; billing continues during the pause.
+- Returning to a valid AI-recommended public-street spot awards +10 stars once per ride after the return photo is confirmed.
+- 50 stars can be redeemed for either a €2 ride discount or five-minute waitlist priority.
+- Private garages, underground/enclosed parking, and gated/restricted areas are prohibited. The prototype simulates warnings and does not apply real account suspensions, towing fees, billing, GPS/geofence enforcement, photo review, or vehicle locks.
