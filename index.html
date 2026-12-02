@@ -318,12 +318,10 @@
           <select id="return-parking">
             <option value="" data-i18n="returnLocationPlaceholder">Select parking type</option>
             <option value="public-street" data-i18n="parkingPublicStreet">Legal, accessible public street parking in an allowed zone</option>
-            <option value="private-garage" data-i18n="parkingPrivateGarage">Private garage</option>
-            <option value="enclosed-lot" data-i18n="parkingEnclosedLot">Underground or enclosed parking</option>
-            <option value="restricted-area" data-i18n="parkingRestrictedArea">Gated or access-restricted area</option>
             <option value="outside-zone" data-i18n="parkingOutsideZone">Outside an allowed zone</option>
           </select>
         </label>
+        <p class="return-feedback warning" role="note" data-i18n="parkingForbiddenWarning">⚠ Private garages, underground or enclosed parking, and gated or access-restricted areas are prohibited.</p>
         <p class="return-feedback" id="return-location-feedback" role="status" data-i18n="parkingStatusPrompt">Choose a location to continue. Live location checks are not available in this demo.</p>
         <p class="ai-bonus-preview" id="ai-bonus-preview">★ This AI-recommended drop-off earns +10 stars once per ride.</p>
         <p class="return-feedback" data-i18n="returnLocationDisclosure">Location selection is a demo attestation, not a GPS or parking-space verification.</p>
