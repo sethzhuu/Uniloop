@@ -1,10 +1,15 @@
     const vehicles = [
-      { id: "up", name: "Volkswagen e-up!", type: { en: "Electric · automatic · 4 seats", el: "Ηλεκτρικό · αυτόματο · 4 θέσεις" }, battery: 85, distance: 300, range: 92, price: 0.19, x: 45, y: 40, place: { en: "AUEB Patission entrance", el: "Είσοδος Πατησίων ΟΠΑ" }, electric: true, city: true },
-      { id: "fiat", name: "Fiat 500e", type: { en: "Electric · automatic · 4 seats", el: "Ηλεκτρικό · αυτόματο · 4 θέσεις" }, battery: 72, distance: 450, range: 145, price: 0.22, x: 70, y: 59, place: { en: "Victoria metro station", el: "Σταθμός μετρό Βικτώρια" }, electric: true, city: true },
-      { id: "zoe", name: "Renault Zoe", type: { en: "Electric · automatic · 5 seats", el: "Ηλεκτρικό · αυτόματο · 5 θέσεις" }, battery: 91, distance: 520, range: 176, price: 0.26, x: 25, y: 63, place: { en: "Pedion tou Areos Park", el: "Πεδίον του Άρεως" }, electric: true, city: false },
-      { id: "peugeot", name: "Peugeot e-208", type: { en: "Electric · automatic · 5 seats", el: "Ηλεκτρικό · αυτόματο · 5 θέσεις" }, battery: 64, distance: 680, range: 124, price: 0.21, x: 72, y: 34, place: { en: "Evelpidon Street", el: "Οδός Ευελπίδων" }, electric: true, city: false },
-      { id: "panda", name: "Fiat Panda Hybrid", type: { en: "Hybrid · manual · 5 seats", el: "Υβριδικό · χειροκίνητο · 5 θέσεις" }, battery: 100, distance: 390, range: 340, price: 0.18, x: 37, y: 79, place: { en: "Averof Street", el: "Οδός Αβέρωφ" }, electric: false, city: true },
-      { id: "smart", name: "smart EQ fortwo", type: { en: "Electric · automatic · 2 seats", el: "Ηλεκτρικό · αυτόματο · 2 θέσεις" }, battery: 58, distance: 760, range: 80, price: 0.16, x: 85, y: 73, place: { en: "Mavromateon Street", el: "Οδός Μαυρομματαίων" }, electric: true, city: true }
+      { id: "up", name: "Volkswagen e-up!", unlockStars: 0, color: "White", size: "Compact", seats: 4, transmission: "Automatic", fuelType: "Electric", type: { en: "Electric · automatic · 4 seats", el: "Ηλεκτρικό · αυτόματο · 4 θέσεις" }, battery: 85, distance: 300, range: 92, price: 0.19, x: 45, y: 40, place: { en: "AUEB Patission entrance", el: "Είσοδος Πατησίων ΟΠΑ" }, electric: true, city: true },
+      { id: "fiat", name: "Fiat 500e", unlockStars: 0, color: "Red", size: "Compact", seats: 4, transmission: "Automatic", fuelType: "Electric", type: { en: "Electric · automatic · 4 seats", el: "Ηλεκτρικό · αυτόματο · 4 θέσεις" }, battery: 72, distance: 450, range: 145, price: 0.22, x: 70, y: 59, place: { en: "Victoria metro station", el: "Σταθμός μετρό Βικτώρια" }, electric: true, city: true },
+      { id: "zoe", name: "Renault Zoe", unlockStars: 0, color: "Blue", size: "Medium", seats: 5, transmission: "Automatic", fuelType: "Electric", type: { en: "Electric · automatic · 5 seats", el: "Ηλεκτρικό · αυτόματο · 5 θέσεις" }, battery: 91, distance: 520, range: 176, price: 0.26, x: 25, y: 63, place: { en: "Pedion tou Areos Park", el: "Πεδίον του Άρεως" }, electric: true, city: false },
+      { id: "peugeot", name: "Peugeot e-208", unlockStars: 0, color: "Black", size: "Compact", seats: 5, transmission: "Automatic", fuelType: "Electric", type: { en: "Electric · automatic · 5 seats", el: "Ηλεκτρικό · αυτόματο · 5 θέσεις" }, battery: 64, distance: 680, range: 124, price: 0.21, x: 72, y: 34, place: { en: "Evelpidon Street", el: "Οδός Ευελπίδων" }, electric: true, city: false },
+      { id: "panda", name: "Fiat Panda Hybrid", unlockStars: 0, color: "Green", size: "Compact", seats: 5, transmission: "Manual", fuelType: "Hybrid", type: { en: "Hybrid · manual · 5 seats", el: "Υβριδικό · χειροκίνητο · 5 θέσεις" }, battery: 100, distance: 390, range: 340, price: 0.18, x: 37, y: 79, place: { en: "Averof Street", el: "Οδός Αβέρωφ" }, electric: false, city: true },
+      { id: "smart", name: "smart EQ fortwo", unlockStars: 0, color: "Yellow", size: "Compact", seats: 2, transmission: "Automatic", fuelType: "Electric", type: { en: "Electric · automatic · 2 seats", el: "Ηλεκτρικό · αυτόματο · 2 θέσεις" }, battery: 58, distance: 760, range: 80, price: 0.16, x: 85, y: 73, place: { en: "Mavromateon Street", el: "Οδός Μαυρομματαίων" }, electric: true, city: true },
+      { id: "civic", name: "Honda Civic", unlockStars: 0, color: "Silver", size: "Medium", seats: 5, transmission: "Manual", fuelType: "Petrol", type: { en: "Petrol · manual · 5 seats", el: "Βενζίνη · χειροκίνητο · 5 θέσεις" }, battery: 100, distance: 610, range: 520, price: 0.24, x: 58, y: 24, place: { en: "Patission Street", el: "Οδός Πατησίων" }, electric: false, city: false },
+      { id: "duster", name: "Dacia Duster", unlockStars: 0, color: "Orange", size: "Large", seats: 5, transmission: "Manual", fuelType: "Petrol", type: { en: "Petrol · manual · 5 seats", el: "Βενζίνη · χειροκίνητο · 5 θέσεις" }, battery: 100, distance: 730, range: 560, price: 0.27, x: 19, y: 35, place: { en: "National Museum", el: "Εθνικό Μουσείο" }, electric: false, city: false },
+      { id: "touareg", name: "Volkswagen Touareg", unlockStars: 50, color: "Black", size: "Large", seats: 5, transmission: "Automatic", fuelType: "Hybrid", type: { en: "Hybrid · automatic · 5 seats", el: "Υβριδικό · αυτόματο · 5 θέσεις" }, battery: 100, distance: 820, range: 610, price: 0.42, x: 20, y: 82, place: { en: "Strefi Hill", el: "Λόφος Στρέφη" }, electric: false, city: false },
+      { id: "xc90", name: "Volvo XC90", unlockStars: 100, color: "Silver", size: "Large", seats: 7, transmission: "Automatic", fuelType: "Hybrid", type: { en: "Hybrid · automatic · 7 seats", el: "Υβριδικό · αυτόματο · 7 θέσεις" }, battery: 100, distance: 910, range: 680, price: 0.49, x: 78, y: 83, place: { en: "Pedion tou Areos East", el: "Πεδίον του Άρεως Ανατολικά" }, electric: false, city: false },
+      { id: "tesla", name: "Tesla Model 3", unlockStars: 150, color: "Blue", size: "Medium", seats: 5, transmission: "Automatic", fuelType: "Electric", type: { en: "Electric · automatic · 5 seats", el: "Ηλεκτρικό · αυτόματο · 5 θέσεις" }, battery: 96, distance: 980, range: 520, price: 0.55, x: 88, y: 22, place: { en: "Athens Centre", el: "Κέντρο Αθήνας" }, electric: true, city: false }
     ];
     const messages = {
       en: {
@@ -54,6 +59,7 @@
     let sortMode = "price";
     let mapZoom = 1;
     let searchQuery = "";
+    const preferenceState = { color: "", size: "", seats: "", drive: "" };
     let reservationSeconds = 600;
     let reservationInterval = null;
     let tripInterval = null;
@@ -90,7 +96,7 @@
         targets: [
           { selector: "#dashboard-stats", copy: "Δείτε εδώ το υπόλοιπο των αστέρων, την κατάσταση φοιτητικής συμμετοχής και τις διαθέσιμες προωθήσεις." },
           { selector: "#map-view", copy: "Πατήστε οποιοδήποτε κοντινό αυτοκίνητο στον χάρτη ή στη λίστα για να δείτε λεπτομέρειες και να το κρατήσετε για 10 λεπτά." },
-          { selector: "#nearby-panel", copy: "Η λίστα δείχνει μοντέλο, απόσταση και τιμή ανά λεπτό. Επιλέξτε ένα για συνέχεια." }
+          { selector: "#nearby-panel", copy: "Η λίστα δείχνει μοντέλο, απόσταση και τιμή ανά λεπτό. Μπορείτε επίσης να ανοίξετε το «Find My Best Match» και να επιλέξετε προτιμήσεις για εξατομικευμένες συστάσεις. Επιλέξτε ένα για συνέχεια." }
         ]
       },
       {
@@ -133,7 +139,7 @@
         loggedIn: false,
         university: "aueb",
         email: "",
-        stars: 120,
+        stars: 0,
         totalTrips: 0,
         totalDistance: 0,
         rideHistory: [],
@@ -357,14 +363,49 @@
       return `${formatNumber(meters / 1000, 1)} χλμ.`;
     }
 
+    function hasPreferences() {
+      return Object.values(preferenceState).some(Boolean);
+    }
+
+    function calculateMatchScore(vehicle, preferences) {
+      const selected = Object.entries(preferences).filter(([, value]) => Boolean(value));
+      if (selected.length === 0) return 100;
+      const matches = selected.reduce((count, [key, value]) => {
+        let matchesCriterion = false;
+        if (key === "color") matchesCriterion = vehicle.color === value;
+        if (key === "size") matchesCriterion = vehicle.size === value;
+        if (key === "seats") matchesCriterion = value === "5+" ? vehicle.seats >= 5 : vehicle.seats === Number(value);
+        if (key === "drive") matchesCriterion = value === "Electric" ? vehicle.fuelType === "Electric" : vehicle.transmission === value;
+        return count + (matchesCriterion ? 1 : 0);
+      }, 0);
+      return Math.round((matches / selected.length) * 100);
+    }
+
+    function matchedPreferenceLabels(vehicle) {
+      const labels = [];
+      if (preferenceState.color && vehicle.color === preferenceState.color) labels.push(preferenceState.color);
+      if (preferenceState.size && vehicle.size === preferenceState.size) labels.push(preferenceState.size);
+      if (preferenceState.seats && (preferenceState.seats === "5+" ? vehicle.seats >= 5 : vehicle.seats === Number(preferenceState.seats))) labels.push(`${vehicle.seats} seats`);
+      if (preferenceState.drive && (preferenceState.drive === "Electric" ? vehicle.fuelType === "Electric" : vehicle.transmission === preferenceState.drive)) labels.push(preferenceState.drive);
+      return labels;
+    }
+
     function filteredVehicles() {
-      return vehicles.filter((vehicle) => {
+      const filtered = vehicles.filter((vehicle) => {
         const matchesFilter = activeFilter === "all"
           || (activeFilter === "electric" && vehicle.electric)
           || (activeFilter === "city" && vehicle.city);
         const searchable = `${vehicle.name} ${vehicle.type.el} ${vehicle.place.el}`.toLowerCase();
         return matchesFilter && searchable.includes(searchQuery.toLowerCase());
-      }).sort((first, second) => sortMode === "price"
+      });
+      if (hasPreferences()) {
+        return filtered.sort((first, second) => {
+          const unlockDifference = Number(first.unlockStars <= starsBalance) - Number(second.unlockStars <= starsBalance);
+          if (unlockDifference !== 0) return -unlockDifference;
+          return calculateMatchScore(second, preferenceState) - calculateMatchScore(first, preferenceState);
+        });
+      }
+      return filtered.sort((first, second) => sortMode === "price"
         ? first.price - second.price
         : second.battery - first.battery);
     }
@@ -375,13 +416,14 @@
       vehicleList.innerHTML = "";
       document.getElementById("map-count").textContent = `${String(visibleVehicles.length).padStart(2, "0")} οχήματα`;
       document.getElementById("list-count").textContent = visibleVehicles.length;
+      document.getElementById("closest-note").hidden = !hasPreferences() || visibleVehicles.some((vehicle) => calculateMatchScore(vehicle, preferenceState) === 100);
       if (visibleVehicles.length === 0) {
         const empty = document.createElement("p");
         empty.className = "empty-state";
         empty.textContent = t("emptyResults");
         vehicleList.append(empty);
       }
-      visibleVehicles.forEach((vehicle) => {
+      visibleVehicles.filter((vehicle) => vehicle.unlockStars <= starsBalance).forEach((vehicle) => {
         const marker = document.createElement("button");
         marker.type = "button";
         marker.className = `map-marker${activeVehicle.id === vehicle.id && sheet.classList.contains("open") ? " selected" : ""}`;
@@ -391,16 +433,69 @@
         marker.innerHTML = `<span class="marker-icon">${carIcon}</span><span class="marker-copy"><strong>${vehicle.name}</strong><small>${formatDistance(vehicle.distance)}</small></span>`;
         marker.addEventListener("click", () => openVehicle(vehicle.id));
         mapMarkers.append(marker);
+      });
 
+      const unlocked = visibleVehicles.filter((vehicle) => vehicle.unlockStars <= starsBalance);
+      const locked = visibleVehicles.filter((vehicle) => vehicle.unlockStars > starsBalance);
+      if (unlocked.length) {
+        const heading = document.createElement("h3");
+        heading.className = "vehicle-section-heading";
+        heading.textContent = "Unlocked vehicles";
+        vehicleList.append(heading);
+      }
+      const topUnlocked = unlocked.reduce((best, vehicle) => {
+        if (!hasPreferences()) return best;
+        return !best || calculateMatchScore(vehicle, preferenceState) > calculateMatchScore(best, preferenceState) ? vehicle : best;
+      }, null);
+      unlocked.forEach((vehicle) => {
+        const score = calculateMatchScore(vehicle, preferenceState);
+        const isTop = hasPreferences() && topUnlocked?.id === vehicle.id;
         const card = document.createElement("button");
         card.type = "button";
-        card.className = "vehicle-card";
+        card.className = `vehicle-card${isTop ? " top-match" : ""}`;
         card.setAttribute("aria-label", t("viewCarAria", { name: vehicle.name }));
-        card.innerHTML = `<span class="car-thumb">${carIcon}</span><span class="car-info"><strong>${vehicle.name}</strong><span><b>● ${vehicle.battery}%</b> ${t("batteryAndWalk", { distance: formatDistance(vehicle.distance) })}</span><span>${vehicle.place.el}</span><span class="car-battery" role="progressbar" aria-label="${vehicle.battery}%" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${vehicle.battery}"><i style="width:${vehicle.battery}%"></i></span></span><span class="car-price">${formatCurrency(vehicle.price)}<small>/λεπτό</small></span>`;
+        const reasonTags = matchedPreferenceLabels(vehicle).map((label) => `<span class="reason-tag">${label}</span>`).join("");
+        card.innerHTML = `<span class="car-thumb">${carIcon}</span><span class="car-info">
+          ${hasPreferences() ? `<span class="match-row">${isTop ? '<b class="recommendation-badge">Top Match</b>' : '<b class="recommendation-badge">Recommended</b>'}<b class="match-score">${score}% Match</b></span>` : ""}
+          <strong>${vehicle.name}</strong>
+          <span class="vehicle-attributes"><i class="color-dot" style="--color-dot:${vehicleColor(vehicle.color)}"></i>${vehicle.color} · ${vehicle.size} · ${vehicle.seats} seats</span>
+          <span>${vehicle.transmission} · ${vehicle.fuelType}</span>
+          ${reasonTags ? `<span class="reason-tags">Matches: ${reasonTags}</span>` : ""}
+          <span><b>● ${vehicle.battery}%</b> ${t("batteryAndWalk", { distance: formatDistance(vehicle.distance) })}</span>
+          <span class="car-battery" role="progressbar" aria-label="${vehicle.battery}%" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${vehicle.battery}"><i style="width:${vehicle.battery}%"></i></span>
+        </span><span class="car-price">${formatCurrency(vehicle.price)}<small>/λεπτό</small></span>`;
         card.addEventListener("click", () => openVehicle(vehicle.id));
         vehicleList.append(card);
       });
+      if (locked.length) {
+        const heading = document.createElement("h3");
+        heading.className = "vehicle-section-heading locked-heading";
+        heading.textContent = "Locked · earn more stars";
+        vehicleList.append(heading);
+      }
+      locked.forEach((vehicle) => {
+        const score = calculateMatchScore(vehicle, preferenceState);
+        const highMatch = hasPreferences() && score >= 75;
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "vehicle-card locked-card";
+        card.innerHTML = `<span class="car-thumb">${carIcon}</span><span class="car-info">
+          ${hasPreferences() ? `<span class="match-row"><b class="match-score">${score}% Match</b></span>` : ""}
+          <strong>${vehicle.name}</strong>
+          <span class="vehicle-attributes"><i class="color-dot" style="--color-dot:${vehicleColor(vehicle.color)}"></i>${vehicle.color} · ${vehicle.size} · ${vehicle.seats} seats</span>
+          <span>${vehicle.transmission} · ${vehicle.fuelType}</span>
+          ${highMatch ? '<span class="motivation-badge">Matches your preferences</span>' : ""}
+          <span class="unlock-requirement">★ ${vehicle.unlockStars} stars required · earn ${Math.max(0, vehicle.unlockStars - starsBalance)} more to unlock</span>
+        </span><span class="car-price">${formatCurrency(vehicle.price)}<small>/λεπτό</small></span>`;
+        card.addEventListener("click", () => showToast(`Earn ${vehicle.unlockStars - starsBalance} more stars to unlock ${vehicle.name}.`));
+        vehicleList.append(card);
+      });
       document.getElementById("dashboard-car-count").textContent = visibleVehicles.length;
+    }
+
+    function vehicleColor(color) {
+      const colors = { White: "#ffffff", Black: "#252525", Silver: "#aeb4b7", Red: "#c94b4b", Blue: "#4e78a8", Green: "#6f995f", Yellow: "#dec64b", Orange: "#d98745" };
+      return colors[color] || "#777";
     }
 
     function updateMapZoom() {
@@ -458,6 +553,10 @@
     function openVehicle(vehicleId) {
       const vehicle = vehicles.find((item) => item.id === vehicleId);
       if (!vehicle) return;
+      if (vehicle.unlockStars > starsBalance) {
+        showToast(`Earn ${vehicle.unlockStars - starsBalance} more stars to unlock ${vehicle.name}.`);
+        return;
+      }
       activeVehicle = vehicle;
       document.getElementById("sheet-title").textContent = vehicle.name;
       document.getElementById("sheet-subtitle").textContent = vehicle.type.el;
@@ -894,7 +993,7 @@
       loggedIn = false;
       selectedUniversity = "aueb";
       studentEmail = "";
-      starsBalance = 120;
+      starsBalance = 0;
       totalTrips = 0;
       totalDistance = 0;
       rideHistory.splice(0);
@@ -1026,6 +1125,19 @@
       sortMode = "battery";
       document.getElementById("sort-battery").classList.add("active");
       document.getElementById("sort-price").classList.remove("active");
+      renderVehicles();
+    });
+    document.querySelectorAll("[data-preference]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const key = button.dataset.preference;
+        preferenceState[key] = button.dataset.value;
+        document.querySelectorAll(`[data-preference="${key}"]`).forEach((chip) => chip.classList.toggle("active", chip === button));
+        renderVehicles();
+      });
+    });
+    document.getElementById("clear-preferences").addEventListener("click", () => {
+      Object.keys(preferenceState).forEach((key) => { preferenceState[key] = ""; });
+      document.querySelectorAll("[data-preference]").forEach((chip) => chip.classList.toggle("active", chip.dataset.value === ""));
       renderVehicles();
     });
     document.getElementById("redeem-discount").addEventListener("click", () => redeemReward("€2 ride discount"));

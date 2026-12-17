@@ -123,7 +123,7 @@
         <span class="search-key" aria-hidden="true">⌘ K</span>
       </label>
       <div class="header-meta">
-        <span class="credits"><span data-i18n="ridePoints">Ride points</span> <strong id="credit-count">120</strong></span>
+        <span class="credits"><span data-i18n="ridePoints">Ride points</span> <strong id="credit-count">0</strong></span>
         <button class="help-tour-button" id="help-tour" type="button" aria-label="Help and replay guide">?</button>
         <button class="avatar" id="profile-button" type="button" aria-label="Άνοιγμα προφίλ" data-i18n-aria="profileOpen">Α</button>
       </div>
@@ -143,7 +143,7 @@
         </div>
         <div class="dashboard-stats" id="dashboard-stats">
           <button class="dashboard-stat stars-stat" id="dashboard-stars" type="button">
-            <span class="stat-icon" aria-hidden="true">✦</span><span class="stat-copy"><small data-i18n="ridePoints">Αστέρια</small><strong id="dashboard-star-count">120</strong></span><span class="stat-arrow" aria-hidden="true">→</span>
+            <span class="stat-icon" aria-hidden="true">✦</span><span class="stat-copy"><small data-i18n="ridePoints">Αστέρια</small><strong id="dashboard-star-count">0</strong></span><span class="stat-arrow" aria-hidden="true">→</span>
           </button>
           <button class="dashboard-stat" id="dashboard-membership" type="button">
             <span class="stat-icon membership-icon" aria-hidden="true">✓</span><span class="stat-copy"><small data-i18n="identityLabel">Φοιτητική ταυτοποίηση</small><strong data-i18n="identityValue">Μόνο επίδειξη · χωρίς σύνδεση</strong></span><span class="stat-arrow" aria-hidden="true">→</span>
@@ -198,6 +198,54 @@
           <button class="filter-button" data-filter="electric" type="button" data-i18n="filterElectric">Electric</button>
           <button class="filter-button" data-filter="city" type="button">City</button>
         </div>
+        <details class="recommendation-panel" id="recommendation-panel">
+          <summary>Find My Best Match <span aria-hidden="true">⌄</span></summary>
+          <div class="preference-content">
+            <div class="preference-group" data-preference-group="color">
+              <strong>Color</strong>
+              <div class="preference-chips">
+                <button class="preference-chip active" type="button" data-preference="color" data-value="">Any</button>
+                <button class="preference-chip" type="button" data-preference="color" data-value="White">White</button>
+                <button class="preference-chip" type="button" data-preference="color" data-value="Black">Black</button>
+                <button class="preference-chip" type="button" data-preference="color" data-value="Silver">Silver</button>
+                <button class="preference-chip" type="button" data-preference="color" data-value="Red">Red</button>
+                <button class="preference-chip" type="button" data-preference="color" data-value="Blue">Blue</button>
+                <button class="preference-chip" type="button" data-preference="color" data-value="Green">Green</button>
+                <button class="preference-chip" type="button" data-preference="color" data-value="Yellow">Yellow</button>
+                <button class="preference-chip" type="button" data-preference="color" data-value="Orange">Orange</button>
+              </div>
+            </div>
+            <div class="preference-group" data-preference-group="size">
+              <strong>Size</strong>
+              <div class="preference-chips">
+                <button class="preference-chip active" type="button" data-preference="size" data-value="">Any</button>
+                <button class="preference-chip" type="button" data-preference="size" data-value="Compact">Compact</button>
+                <button class="preference-chip" type="button" data-preference="size" data-value="Medium">Medium</button>
+                <button class="preference-chip" type="button" data-preference="size" data-value="Large">Large</button>
+              </div>
+            </div>
+            <div class="preference-group" data-preference-group="seats">
+              <strong>Seats</strong>
+              <div class="preference-chips">
+                <button class="preference-chip active" type="button" data-preference="seats" data-value="">Any</button>
+                <button class="preference-chip" type="button" data-preference="seats" data-value="2">2</button>
+                <button class="preference-chip" type="button" data-preference="seats" data-value="4">4</button>
+                <button class="preference-chip" type="button" data-preference="seats" data-value="5+">5+</button>
+              </div>
+            </div>
+            <div class="preference-group" data-preference-group="drive">
+              <strong>Drive / Type</strong>
+              <div class="preference-chips">
+                <button class="preference-chip active" type="button" data-preference="drive" data-value="">Any</button>
+                <button class="preference-chip" type="button" data-preference="drive" data-value="Automatic">Automatic</button>
+                <button class="preference-chip" type="button" data-preference="drive" data-value="Manual">Manual</button>
+                <button class="preference-chip" type="button" data-preference="drive" data-value="Electric">Electric</button>
+              </div>
+            </div>
+            <div class="preference-actions"><button id="clear-preferences" type="button">Clear Preferences</button></div>
+            <p class="closest-note" id="closest-note" hidden>Closest matches based on your preferences.</p>
+          </div>
+        </details>
         <div class="vehicle-sorting" role="group" aria-label="Sort nearby cars">
           <button class="sort-button active" id="sort-price" type="button">Sort by Price (Low → High)</button>
           <button class="sort-button" id="sort-battery" type="button">Sort by Battery (High → Low)</button>
@@ -235,10 +283,10 @@
       <div class="profile-stats">
         <div class="profile-stat"><strong id="profile-trips">0</strong><span data-i18n="statTrips">Trips</span></div>
         <div class="profile-stat"><strong id="profile-distance">0 km</strong><span data-i18n="statDistance">Distance</span></div>
-        <div class="profile-stat"><strong id="profile-stars">120</strong><span data-i18n="statPoints">Ride points</span></div>
+        <div class="profile-stat"><strong id="profile-stars">0</strong><span data-i18n="statPoints">Ride points</span></div>
       </div>
       <section class="reward-center" id="reward-center" aria-label="Stars reward center">
-        <div class="reward-heading"><div><p class="eyebrow">50 ΑΣΤΕΡΙΑ</p><h2>Κέντρο ανταμοιβών</h2></div><strong id="reward-balance">120 αστέρια</strong></div>
+        <div class="reward-heading"><div><p class="eyebrow">50 ΑΣΤΕΡΙΑ</p><h2>Κέντρο ανταμοιβών</h2></div><strong id="reward-balance">0 αστέρια</strong></div>
         <div class="how-stars-work">
           <h3>How Stars Work</h3>
           <p>Earn <strong>+10 Stars</strong> automatically once per ride when you return at an AI-recommended drop-off spot.</p>

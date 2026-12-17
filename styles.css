@@ -841,6 +841,32 @@
       cursor: pointer;
     }
     .sort-button.active { border-color: #b7cdbd; background: var(--green-soft); color: var(--green); }
+    .recommendation-panel { margin: 8px 17px 2px; border: 1px solid var(--line); border-radius: 11px; background: #fbfcf9; }
+    .recommendation-panel summary { display: flex; min-height: 38px; padding: 9px 11px; align-items: center; justify-content: space-between; color: var(--green); font-size: 11px; font-weight: 700; cursor: pointer; list-style: none; }
+    .recommendation-panel summary::-webkit-details-marker { display: none; }
+    .recommendation-panel[open] summary span { transform: rotate(180deg); }
+    .preference-content { display: grid; gap: 9px; padding: 2px 11px 11px; }
+    .preference-group { display: grid; gap: 5px; }
+    .preference-group > strong { color: var(--muted); font-size: 9px; letter-spacing: .3px; }
+    .preference-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+    .preference-chip { min-height: 27px; padding: 5px 8px; border: 1px solid #dde3d8; border-radius: 99px; background: #fff; color: #596457; font-size: 9px; cursor: pointer; }
+    .preference-chip.active { border-color: var(--green); background: var(--green); color: #fff; }
+    .preference-actions { display: flex; justify-content: flex-end; }
+    #clear-preferences { border: 0; background: transparent; color: #687365; font-size: 9px; text-decoration: underline; cursor: pointer; }
+    .closest-note { margin: 0; color: #687365; font-size: 9px; }
+    .vehicle-section-heading { margin: 12px 5px 3px; color: var(--muted); font-size: 9px; letter-spacing: .8px; text-transform: uppercase; }
+    .locked-heading { padding-top: 8px; border-top: 1px solid var(--line); }
+    .vehicle-card.top-match { border-color: #b7cdbd; background: #f8fbf5; }
+    .vehicle-card.locked-card { opacity: .72; }
+    .match-row { display: flex !important; align-items: center; gap: 5px; white-space: normal !important; }
+    .recommendation-badge, .motivation-badge { padding: 3px 6px; border-radius: 99px; background: var(--green); color: #fff; font-size: 8px; }
+    .match-score { color: var(--green); font-size: 9px; }
+    .vehicle-attributes { display: flex; align-items: center; gap: 5px; }
+    .color-dot { width: 8px; height: 8px; flex: 0 0 auto; border: 1px solid #bcc2b8; border-radius: 50%; background: var(--color-dot); }
+    .reason-tags { display: flex; flex-wrap: wrap; gap: 3px; white-space: normal !important; }
+    .reason-tag { padding: 2px 5px; border-radius: 99px; background: #edf4e9; color: var(--green); font-size: 8px; }
+    .unlock-requirement { color: #8a6742 !important; font-size: 9px !important; white-space: normal !important; }
+    .motivation-badge { align-self: flex-start; background: #fff1d9; color: #80501f; }
     .return-reminder {
       margin: 0 0 14px;
       padding: 11px 12px;
