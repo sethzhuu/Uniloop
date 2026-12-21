@@ -82,6 +82,8 @@ and hourly budget.
 - Fixed badges appearing on the wrong cars after sorting.
 - Fixed pending €2 ride discounts not changing the fare.
 - Improved mobile layout.
+- Translated the remaining English interface text into Greek.
+- Active reservations and rides are now restored after a page refresh.
 
 ## Known issues
 
@@ -129,3 +131,21 @@ are simulated.
 **What it is:** On screens about 430 to 760 px wide, the cards at the top of the map cover some car markers. All cars are still available in the list.
 
 **What we tried:** On phones we show only 6 icon markers and moved them below the cards, which fixed the problem there. We have not adapted this layout for small tablets yet.
+
+### 7. The model does not learn from new bookings
+
+**What it is:** The app uses a fixed model file. New bookings made in the app do not change the recommendations.
+
+**What we tried:** The recommendations are recalculated when the user's preferences, budget or stars change. Learning from all users' bookings needs a server that collects them, and then the notebook must be run again.
+
+### 8. Car positions on the map are not real
+
+**What it is:** Cars are placed in fixed slots on an illustrated map, so a car can move to another place when the recommendation order changes.
+
+**What we tried:** We used fixed slots to stop the markers from overlapping with a 40-car fleet. Real positions need GPS data and a real map service.
+
+### 9. User data stays in one browser
+
+**What it is:** Stars and ride history do not appear on another device, and they are lost if the browser data is cleared.
+
+**What we tried:** We save them in the browser's local storage, so they remain after a refresh. Sharing them between devices needs a server and real accounts.

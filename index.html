@@ -12,7 +12,7 @@
 </head>
 <body class="welcome-active">
   <section class="welcome-screen" id="welcome-screen" aria-labelledby="welcome-title">
-    <button class="welcome-skip" id="welcome-skip" type="button">Skip Tour</button>
+    <button class="welcome-skip" id="welcome-skip" type="button">Παράλειψη περιήγησης</button>
     <div class="welcome-content">
       <div class="welcome-brand" aria-label="UniLoop">
         <span class="welcome-brand-mark" aria-hidden="true">u</span>
@@ -32,7 +32,7 @@
       <h1 class="welcome-headline" id="welcome-title"><span>Μια πιο εύκολη</span><em>διαδρομή</em><span>ξεκινά εδώ.</span></h1>
       <div class="welcome-onboarding" aria-live="polite">
         <div class="welcome-stage active" data-stage="0"><span class="stage-icon" aria-hidden="true">⌖</span><span class="stage-copy"><strong>1. Επιλέξτε και κρατήστε</strong><span>Δείτε κοντινά οχήματα στον χάρτη και κρατήστε το αγαπημένο σας για 10 λεπτά.</span></span></div>
-        <div class="welcome-stage" data-stage="1"><span class="stage-icon" aria-hidden="true">↗</span><span class="stage-copy"><strong>2. Ξεκλειδώστε και οδηγήστε</strong><span>Στο όχημα, πατήστε Unlock και ξεκινήστε την εικονική διαδρομή.</span></span></div>
+        <div class="welcome-stage" data-stage="1"><span class="stage-icon" aria-hidden="true">↗</span><span class="stage-copy"><strong>2. Ξεκλειδώστε και οδηγήστε</strong><span>Στο όχημα, πατήστε «Ξεκλείδωμα» και ξεκινήστε την εικονική διαδρομή.</span></span></div>
         <div class="welcome-stage" data-stage="2"><span class="stage-icon" aria-hidden="true">Ⅱ</span><span class="stage-copy"><strong>3. Προσωρινή στάθμευση</strong><span>Διαθέτετε έως 10 λεπτά συνολικά · η χρέωση συνεχίζεται κατά τη διάρκεια της στάσης.</span></span></div>
         <div class="welcome-stage" data-stage="3"><span class="stage-icon" aria-hidden="true">✦</span><span class="stage-copy"><strong>4. Επιστρέψτε &amp; κερδίστε αστέρια</strong><span>Ανανεώστε φωτογραφία πινακίδας και θέσης· κερδίστε +10 αστέρια σε επιλέξιμο σημείο επιστροφής. Στα 50 αστέρια: €2 έκπτωση ή 5 λεπτά προτεραιότητα αναμονής.</span></span></div>
         <div class="welcome-dots" aria-label="Επίπεδα εισαγωγής">
@@ -54,7 +54,7 @@
         </select>
         <label for="student-email">Ακαδημαϊκό email</label>
         <input id="student-email" name="email" type="email" autocomplete="email" placeholder="name@university.gr" required>
-        <button class="primary-button demo-access" id="demo-access" type="button">One-Click Student Demo Access</button>
+        <button class="primary-button demo-access" id="demo-access" type="button">Δοκιμαστική πρόσβαση φοιτητή με ένα κλικ</button>
         <button class="welcome-link" id="welcome-login" type="submit">Σύνδεση με ακαδημαϊκό email</button>
       </form>
       <div class="welcome-actions">
@@ -81,56 +81,56 @@
   </section>
   <div class="overlay rules-overlay" id="rules-overlay">
     <section class="dialog parking-rules-card" role="dialog" aria-modal="true" aria-labelledby="parking-rules-title">
-      <button class="icon-button dialog-close" id="rules-close" type="button" aria-label="Close parking rules">×</button>
-      <p class="dialog-kicker">UNILOOP · SAFE RETURNS</p>
-      <h2 id="parking-rules-title">⚠ Parking Rules &amp; Penalties</h2>
+      <button class="icon-button dialog-close" id="rules-close" type="button" aria-label="Κλείσιμο κανόνων στάθμευσης">×</button>
+      <p class="dialog-kicker">UNILOOP · ΑΣΦΑΛΕΙΣ ΕΠΙΣΤΡΟΦΕΣ</p>
+      <h2 id="parking-rules-title">⚠ Κανόνες στάθμευσης &amp; κυρώσεις</h2>
       <div class="parking-rules-list">
-        <p>⚠ Park only in a legal, accessible public street parking space inside an allowed UniLoop zone.</p>
-        <p>⛔ No private garages, underground or enclosed parking, or gated/restricted areas.</p>
-        <p>⚠ Violations may result in bonus cancellation, temporary account suspension, and towing/relocation fees.</p>
+        <p>⚠ Σταθμεύετε μόνο σε νόμιμη, προσβάσιμη δημόσια θέση εντός επιτρεπόμενης ζώνης UniLoop.</p>
+        <p>⛔ Δεν επιτρέπονται ιδιωτικά γκαράζ, υπόγειοι ή κλειστοί χώροι και περιορισμένες ζώνες.</p>
+        <p>⚠ Οι παραβάσεις μπορεί να οδηγήσουν σε ακύρωση μπόνους, προσωρινή αναστολή λογαριασμού και χρεώσεις μετακίνησης.</p>
       </div>
-      <p class="rules-disclosure">This demo simulates parking checks and does not enforce real penalties.</p>
-      <button class="primary-button" id="rules-done" type="button">I understand</button>
+      <p class="rules-disclosure">Η επίδειξη προσομοιώνει ελέγχους στάθμευσης και δεν επιβάλλει πραγματικές κυρώσεις.</p>
+      <button class="primary-button" id="rules-done" type="button">Κατανοητό</button>
     </section>
   </div>
   <div class="tour-highlight hidden" id="tour-highlight" aria-hidden="true"></div>
   <section class="coach-mark hidden" id="coach-mark" role="dialog" aria-modal="false" aria-live="polite" aria-labelledby="coach-title">
     <div class="coach-mark-header">
-      <span class="coach-progress" id="coach-progress">Step 1 of 6</span>
-      <button class="coach-skip" id="coach-skip" type="button">Skip Tour</button>
+      <span class="coach-progress" id="coach-progress">Βήμα 1 από 6</span>
+      <button class="coach-skip" id="coach-skip" type="button">Παράλειψη περιήγησης</button>
     </div>
     <h2 id="coach-title"></h2>
     <p id="coach-copy"></p>
-    <button class="primary-button coach-next" id="coach-next" type="button"><span id="coach-next-label">Next →</span></button>
+    <button class="primary-button coach-next" id="coach-next" type="button"><span id="coach-next-label">Επόμενο →</span></button>
   </section>
   <div class="app">
     <header class="topbar">
-      <button class="brand" id="home-button" type="button" aria-label="UniLoop map home" data-i18n-aria="brandHome">
+      <button class="brand" id="home-button" type="button" aria-label="Αρχική χάρτη UniLoop" data-i18n-aria="brandHome">
         <span class="brand-mark" aria-hidden="true">u</span>
         <span class="brand-name">uni<span>loop</span></span>
       </button>
       <span class="top-divider" aria-hidden="true"></span>
-      <button class="campus-button" id="campus-button" type="button" aria-label="Campus options" data-i18n-aria="campusOptions">
+      <button class="campus-button" id="campus-button" type="button" aria-label="Επιλογές πανεπιστημιούπολης" data-i18n-aria="campusOptions">
         <span class="campus-symbol" aria-hidden="true">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="m3 10 9-6 9 6v10H3V10Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 20v-7h8v7M2 10h20M12 4v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
         </span>
-        <span class="campus-copy"><strong data-i18n="campusName">Athens University of Economics and Business</strong><small data-i18n="campusSubtitle">Patission campus · Athens</small></span>
+        <span class="campus-copy"><strong data-i18n="campusName">Οικονομικό Πανεπιστήμιο Αθηνών</strong><small data-i18n="campusSubtitle">Πανεπιστημιούπολη Πατησίων · Αθήνα</small></span>
       </button>
-      <button class="rules-link" id="nav-rules-desktop" type="button">Rules</button>
-      <label class="search" aria-label="Search the campus or vehicles" data-i18n-aria="searchLabel">
+      <button class="rules-link" id="nav-rules-desktop" type="button">Κανόνες</button>
+      <label class="search" aria-label="Αναζήτηση πανεπιστημιούπολης ή οχημάτων" data-i18n-aria="searchLabel">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-        <input id="search-input" type="search" placeholder="Search places or cars..." data-i18n-placeholder="searchPlaceholder" autocomplete="off">
+        <input id="search-input" type="search" placeholder="Αναζήτηση χώρων ή οχημάτων..." data-i18n-placeholder="searchPlaceholder" autocomplete="off">
         <span class="search-key" aria-hidden="true">⌘ K</span>
       </label>
       <div class="header-meta">
-        <span class="credits"><span data-i18n="ridePoints">Ride points</span> <strong id="credit-count">0</strong></span>
-        <button class="help-tour-button" id="help-tour" type="button" aria-label="Help and replay guide">?</button>
+        <span class="credits"><span data-i18n="ridePoints">Αστέρια</span> <strong id="credit-count">0</strong></span>
+        <button class="help-tour-button" id="help-tour" type="button" aria-label="Βοήθεια και επανάληψη περιήγησης">?</button>
         <button class="avatar" id="profile-button" type="button" aria-label="Άνοιγμα προφίλ" data-i18n-aria="profileOpen">Α</button>
       </div>
     </header>
 
     <main class="workspace" id="workspace">
-      <section class="home-dashboard" aria-label="UniLoop dashboard">
+      <section class="home-dashboard" aria-label="Πίνακας UniLoop">
         <div class="dashboard-welcome">
           <div class="dashboard-intro">
             <p class="eyebrow" data-i18n="dashboardGreeting">ΚΑΛΩΣ ΗΡΘΕΣ ΣΤΟ UNILOOP</p>
@@ -153,7 +153,7 @@
           </button>
         </div>
       </section>
-      <section class="map" id="map-view" aria-label="Athens campus vehicle map" data-i18n-aria="mapLabel">
+      <section class="map" id="map-view" aria-label="Χάρτης οχημάτων πανεπιστημιούπολης Αθήνας" data-i18n-aria="mapLabel">
         <div class="map-zoom-layer" id="map-zoom-layer">
         <div class="map-art" aria-hidden="true">
           <div class="green-space green-one"></div><div class="green-space green-two"></div>
@@ -165,67 +165,67 @@
           <div class="building b-student"><span data-i18n="mapMuseum">Εθνικό Μουσείο</span><em>ΑΡΧΑΙΟΛΟΓΙΑ</em></div>
           <div class="building b-gym"><span data-i18n="mapPedion">Πεδίον του Άρεως</span><em>ΠΑΡΚΟ</em></div>
           <div class="building b-west"><span data-i18n="mapAverof">Αβέρωφ</span><em>ΟΔΟΣ</em></div>
-          <span class="map-caption caption-lake" data-i18n="mapCaptionMuseum">National Archaeological Museum</span><span class="map-caption caption-lawn" data-i18n="mapCaptionSquare">Victoria Square</span>
+          <span class="map-caption caption-lake" data-i18n="mapCaptionMuseum">Εθνικό Αρχαιολογικό Μουσείο</span><span class="map-caption caption-lawn" data-i18n="mapCaptionSquare">Πλατεία Βικτωρίας</span>
         </div>
         </div>
-        <div class="map-label" aria-label="Illustrative map of the Patission campus" data-i18n-aria="mapPreview"><span style="color:#67894e">●</span> <span data-i18n="mapPreviewText">Map preview · Patission campus</span> <span id="map-count">06</span></div>
-        <div class="map-filter" role="group" aria-label="Filter vehicles" data-i18n-aria="filterLabel">
-          <button class="filter-button active" data-filter="all" type="button" data-i18n="filterAll">All cars</button>
-          <button class="filter-button" data-filter="electric" type="button" data-i18n="filterElectric">Electric</button>
-          <button class="filter-button" data-filter="city" type="button">City</button>
+        <div class="map-label" aria-label="Ενδεικτικός χάρτης πανεπιστημιούπολης Πατησίων" data-i18n-aria="mapPreview"><span style="color:#67894e">●</span> <span data-i18n="mapPreviewText">Χάρτης · Πανεπιστημιούπολη Πατησίων</span> <span id="map-count">06</span></div>
+        <div class="map-filter" role="group" aria-label="Φίλτρα οχημάτων" data-i18n-aria="filterLabel">
+          <button class="filter-button active" data-filter="all" type="button" data-i18n="filterAll">Όλα τα οχήματα</button>
+          <button class="filter-button" data-filter="electric" type="button" data-i18n="filterElectric">Ηλεκτρικά</button>
+          <button class="filter-button" data-filter="city" type="button">Πόλης</button>
         </div>
         <div class="map-zoom-layer" id="map-markers-layer">
-        <div class="map-markers" id="map-markers" aria-label="Available vehicle locations" data-i18n-aria="markerLabel"></div>
-        <div class="location-dot" role="img" aria-label="Your location" data-i18n-aria="yourLocation"></div>
+        <div class="map-markers" id="map-markers" aria-label="Θέσεις διαθέσιμων οχημάτων" data-i18n-aria="markerLabel"></div>
+        <div class="location-dot" role="img" aria-label="Η τοποθεσία σας" data-i18n-aria="yourLocation"></div>
         </div>
-        <div class="map-controls" aria-label="Map controls" data-i18n-aria="mapControls">
-          <button class="map-control" id="zoom-in" type="button" aria-label="Zoom in" data-i18n-aria="zoomIn">+</button>
-          <button class="map-control" id="zoom-out" type="button" aria-label="Zoom out" data-i18n-aria="zoomOut">−</button>
-          <button class="map-control" id="locate-button" type="button" aria-label="Centre on my location" data-i18n-aria="locate">
+        <div class="map-controls" aria-label="Χειριστήρια χάρτη" data-i18n-aria="mapControls">
+          <button class="map-control" id="zoom-in" type="button" aria-label="Μεγέθυνση" data-i18n-aria="zoomIn">+</button>
+          <button class="map-control" id="zoom-out" type="button" aria-label="Σμίκρυνση" data-i18n-aria="zoomOut">−</button>
+          <button class="map-control" id="locate-button" type="button" aria-label="Κεντράρισμα στην τοποθεσία μου" data-i18n-aria="locate">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="7" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
           </button>
         </div>
-        <span class="map-scale" id="map-scale">200 m</span>
+        <span class="map-scale" id="map-scale">200 μ.</span>
       </section>
 
-      <aside class="side-panel" id="nearby-panel" aria-label="Nearby vehicles" data-i18n-aria="nearbyLabel">
+      <aside class="side-panel" id="nearby-panel" aria-label="Κοντινά οχήματα" data-i18n-aria="nearbyLabel">
         <div class="panel-heading">
-          <div><p class="eyebrow" data-i18n="nearbyEyebrow">NEARBY VEHICLES</p><h1 data-i18n="nearbyTitle">Cars nearby</h1></div>
-          <span class="available"><i></i><span id="list-count">6</span> <span data-i18n="carsAvailable">available</span></span>
+          <div><p class="eyebrow" data-i18n="nearbyEyebrow">ΚΟΝΤΙΝΑ ΟΧΗΜΑΤΑ</p><h1 data-i18n="nearbyTitle">Οχήματα κοντά σας</h1></div>
+          <span class="available"><i></i><span id="list-count">6</span> <span data-i18n="carsAvailable">διαθέσιμα</span></span>
         </div>
-        <div class="list-filters" role="group" aria-label="Filter nearby cars">
-          <button class="filter-button active" data-filter="all" type="button" data-i18n="filterAll">All cars</button>
-          <button class="filter-button" data-filter="electric" type="button" data-i18n="filterElectric">Electric</button>
-          <button class="filter-button" data-filter="city" type="button">City</button>
+        <div class="list-filters" role="group" aria-label="Φίλτρα κοντινών οχημάτων">
+          <button class="filter-button active" data-filter="all" type="button" data-i18n="filterAll">Όλα τα οχήματα</button>
+          <button class="filter-button" data-filter="electric" type="button" data-i18n="filterElectric">Ηλεκτρικά</button>
+          <button class="filter-button" data-filter="city" type="button">Πόλης</button>
         </div>
         <details class="recommendation-panel" id="recommendation-panel">
-          <summary>Find My Best Match <span aria-hidden="true">⌄</span></summary>
+          <summary>Βρες το ιδανικό όχημα <span aria-hidden="true">⌄</span></summary>
           <div class="preference-content">
             <div class="preference-group" data-preference-group="color">
-              <strong>Color</strong>
+              <strong>Χρώμα</strong>
               <div class="preference-chips">
-                <button class="preference-chip active" type="button" data-preference="color" data-value="">Any</button>
-                <button class="preference-chip" type="button" data-preference="color" data-value="White">White</button>
-                <button class="preference-chip" type="button" data-preference="color" data-value="Black">Black</button>
-                <button class="preference-chip" type="button" data-preference="color" data-value="Silver">Silver</button>
-                <button class="preference-chip" type="button" data-preference="color" data-value="Red">Red</button>
-                <button class="preference-chip" type="button" data-preference="color" data-value="Blue">Blue</button>
-                <button class="preference-chip" type="button" data-preference="color" data-value="Green">Green</button>
+                <button class="preference-chip active" type="button" data-preference="color" data-value="">Όλα</button>
+                <button class="preference-chip" type="button" data-preference="color" data-value="White">Λευκό</button>
+                <button class="preference-chip" type="button" data-preference="color" data-value="Black">Μαύρο</button>
+                <button class="preference-chip" type="button" data-preference="color" data-value="Silver">Ασημί</button>
+                <button class="preference-chip" type="button" data-preference="color" data-value="Red">Κόκκινο</button>
+                <button class="preference-chip" type="button" data-preference="color" data-value="Blue">Μπλε</button>
+                <button class="preference-chip" type="button" data-preference="color" data-value="Green">Πράσινο</button>
               </div>
             </div>
             <div class="preference-group" data-preference-group="size">
-              <strong>Size</strong>
+              <strong>Μέγεθος</strong>
               <div class="preference-chips">
-                <button class="preference-chip active" type="button" data-preference="size" data-value="">Any</button>
-                <button class="preference-chip" type="button" data-preference="size" data-value="Compact">Compact</button>
-                <button class="preference-chip" type="button" data-preference="size" data-value="Medium">Medium</button>
-                <button class="preference-chip" type="button" data-preference="size" data-value="Large/SUV">Large/SUV</button>
+                <button class="preference-chip active" type="button" data-preference="size" data-value="">Όλα</button>
+                <button class="preference-chip" type="button" data-preference="size" data-value="Compact">Μικρό</button>
+                <button class="preference-chip" type="button" data-preference="size" data-value="Medium">Μεσαίο</button>
+                <button class="preference-chip" type="button" data-preference="size" data-value="Large/SUV">Μεγάλο/SUV</button>
               </div>
             </div>
             <div class="preference-group" data-preference-group="seats">
-              <strong>Seats</strong>
+              <strong>Θέσεις</strong>
               <div class="preference-chips">
-                <button class="preference-chip active" type="button" data-preference="seats" data-value="">Any</button>
+                <button class="preference-chip active" type="button" data-preference="seats" data-value="">Όλα</button>
                 <button class="preference-chip" type="button" data-preference="seats" data-value="2">2</button>
                 <button class="preference-chip" type="button" data-preference="seats" data-value="4">4</button>
                 <button class="preference-chip" type="button" data-preference="seats" data-value="5">5</button>
@@ -233,44 +233,44 @@
               </div>
             </div>
             <div class="preference-group" data-preference-group="drive">
-              <strong>Drive / Type</strong>
+              <strong>Κίνηση / Τύπος</strong>
               <div class="preference-chips">
-                <button class="preference-chip active" type="button" data-preference="drive" data-value="">Any</button>
-                <button class="preference-chip" type="button" data-preference="drive" data-value="Automatic">Automatic</button>
-                <button class="preference-chip" type="button" data-preference="drive" data-value="Manual">Manual</button>
-                <button class="preference-chip" type="button" data-preference="drive" data-value="Electric">Electric</button>
+                <button class="preference-chip active" type="button" data-preference="drive" data-value="">Όλα</button>
+                <button class="preference-chip" type="button" data-preference="drive" data-value="Automatic">Αυτόματο</button>
+                <button class="preference-chip" type="button" data-preference="drive" data-value="Manual">Χειροκίνητο</button>
+                <button class="preference-chip" type="button" data-preference="drive" data-value="Electric">Ηλεκτρικό</button>
               </div>
             </div>
             <div class="preference-group" data-preference-group="trip">
-              <strong>Trip purpose</strong>
+              <strong>Σκοπός διαδρομής</strong>
               <div class="preference-chips">
-                <button class="preference-chip active" type="button" data-preference="trip" data-value="Campus commute">Campus commute</button>
-                <button class="preference-chip" type="button" data-preference="trip" data-value="Group outing">Group outing</button>
-                <button class="preference-chip" type="button" data-preference="trip" data-value="Errands/Shopping">Errands/Shopping</button>
-                <button class="preference-chip" type="button" data-preference="trip" data-value="Weekend trip">Weekend trip</button>
+                <button class="preference-chip active" type="button" data-preference="trip" data-value="Campus commute">Μετακίνηση στη σχολή</button>
+                <button class="preference-chip" type="button" data-preference="trip" data-value="Group outing">Ομαδική έξοδος</button>
+                <button class="preference-chip" type="button" data-preference="trip" data-value="Errands/Shopping">Δουλειές/Ψώνια</button>
+                <button class="preference-chip" type="button" data-preference="trip" data-value="Weekend trip">Εκδρομή Σαββατοκύριακου</button>
               </div>
             </div>
             <div class="preference-group" data-preference-group="budget">
-              <strong>Hourly budget: <span id="budget-value">20</span> EUR</strong>
+              <strong>Ωριαίος προϋπολογισμός: <span id="budget-value">20</span> €</strong>
               <input id="budget-slider" type="range" min="8" max="48" step="1" value="20">
             </div>
-            <div class="preference-actions"><button id="clear-preferences" type="button">Clear Preferences</button></div>
-              <p id="model-status">Loading UniLoop model...</p>
-            <p class="closest-note" id="closest-note" hidden>Closest matches based on your preferences.</p>
+            <div class="preference-actions"><button id="clear-preferences" type="button">Καθαρισμός προτιμήσεων</button></div>
+              <p id="model-status">Φόρτωση μοντέλου UniLoop...</p>
+            <p class="closest-note" id="closest-note" hidden>Τα κοντινότερα αποτελέσματα σύμφωνα με τις προτιμήσεις σας.</p>
           </div>
         </details>
-        <div class="vehicle-sorting" role="group" aria-label="Sort nearby cars">
-          <button class="sort-button active" id="sort-price" type="button">Sort by Price (Low → High)</button>
-          <button class="sort-button" id="sort-battery" type="button">Sort by Battery (High → Low)</button>
-          <p class="recommendation-sort-status" id="recommendation-sort-status" hidden>Sorted by predicted booking chance</p>
+        <div class="vehicle-sorting" role="group" aria-label="Ταξινόμηση κοντινών οχημάτων">
+          <button class="sort-button active" id="sort-price" type="button">Ταξινόμηση ανά τιμή (Χαμηλή → Υψηλή)</button>
+          <button class="sort-button" id="sort-battery" type="button">Ταξινόμηση ανά μπαταρία (Υψηλή → Χαμηλή)</button>
+          <p class="recommendation-sort-status" id="recommendation-sort-status" hidden>Ταξινόμηση κατά πιθανότητα κράτησης</p>
         </div>
         <button class="locked-jump-button" id="locked-jump-button" type="button" hidden></button>
         <div class="vehicle-list" id="vehicle-list"></div>
-        <footer class="side-foot"><span data-i18n="pricingLabel">Demo pricing</span><strong data-i18n="pricingDisclosure">Illustrative rates · no live billing</strong></footer>
+        <footer class="side-foot"><span data-i18n="pricingLabel">Τιμές επίδειξης</span><strong data-i18n="pricingDisclosure">Ενδεικτικές τιμές · χωρίς χρέωση</strong></footer>
       </aside>
     </main>
 
-    <nav class="mobile-nav" aria-label="Main navigation" data-i18n-aria="navigation">
+    <nav class="mobile-nav" aria-label="Κύρια πλοήγηση" data-i18n-aria="navigation">
       <button class="nav-button active" id="nav-map" type="button" aria-current="page">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 3v15m6-12v15" stroke="currentColor" stroke-width="1.7"/></svg>
         <span data-i18n="navFindCar">Αυτοκίνητα</span>
@@ -287,72 +287,72 @@
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.7"/><path d="M4 21a8 8 0 0 1 16 0" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
         <span data-i18n="navProfile">Προφίλ</span>
       </button>
-      <button class="nav-button" id="nav-rules" type="button" aria-label="Parking rules">⚠<span>Rules</span></button>
+      <button class="nav-button" id="nav-rules" type="button" aria-label="Κανόνες στάθμευσης">⚠<span>Κανόνες</span></button>
     </nav>
   </div>
 
-  <section class="profile-page" id="profile-page" aria-label="Your profile" data-i18n-aria="profileLabel">
+  <section class="profile-page" id="profile-page" aria-label="Το προφίλ σας" data-i18n-aria="profileLabel">
     <div class="profile-content">
-      <p class="eyebrow" data-i18n="accountEyebrow">YOUR ACCOUNT</p><h1 data-i18n="accountTitle">Your account</h1>
+      <p class="eyebrow" data-i18n="accountEyebrow">Ο ΛΟΓΑΡΙΑΣΜΟΣ ΣΑΣ</p><h1 data-i18n="accountTitle">Ο λογαριασμός σας</h1>
       <div class="profile-card"><div class="profile-avatar">Α</div><div><strong data-i18n="profileName">Αλέξης</strong><p data-i18n="profileSubtitle">Αθήνα · δοκιμαστικός λογαριασμός UniLoop</p><p id="profile-university">AUEB / ΟΠΑ</p></div></div>
       <div class="profile-stats">
-        <div class="profile-stat"><strong id="profile-trips">0</strong><span data-i18n="statTrips">Trips</span></div>
-        <div class="profile-stat"><strong id="profile-distance">0 km</strong><span data-i18n="statDistance">Distance</span></div>
-        <div class="profile-stat"><strong id="profile-stars">0</strong><span data-i18n="statPoints">Ride points</span></div>
+        <div class="profile-stat"><strong id="profile-trips">0</strong><span data-i18n="statTrips">Διαδρομές</span></div>
+        <div class="profile-stat"><strong id="profile-distance">0 χλμ.</strong><span data-i18n="statDistance">Απόσταση</span></div>
+        <div class="profile-stat"><strong id="profile-stars">0</strong><span data-i18n="statPoints">Αστέρια</span></div>
       </div>
-      <section class="reward-center" id="reward-center" aria-label="Stars reward center">
+      <section class="reward-center" id="reward-center" aria-label="Κέντρο ανταμοιβών αστέρων">
         <div class="reward-heading"><div><p class="eyebrow">50 ΑΣΤΕΡΙΑ</p><h2>Κέντρο ανταμοιβών</h2></div><strong id="reward-balance">0 αστέρια</strong></div>
         <div class="how-stars-work">
-          <h3>How Stars Work</h3>
-          <p>Earn <strong>+10 Stars</strong> automatically once per ride when you return at an AI-recommended drop-off spot.</p>
-          <p>Redeem <strong>50 Stars</strong> for either a <strong>€2 Ride Discount</strong> or <strong>5-Minute Waitlist Priority</strong>.</p>
+          <h3>Πώς λειτουργούν τα αστέρια</h3>
+          <p>Κερδίζετε <strong>+10 αστέρια</strong> αυτόματα μία φορά ανά διαδρομή όταν επιστρέφετε σε σημείο που προτείνεται από το σύστημα.</p>
+          <p>Εξαργυρώνετε <strong>50 αστέρια</strong> για <strong>έκπτωση διαδρομής €2</strong> ή <strong>προτεραιότητα αναμονής 5 λεπτών</strong>.</p>
         </div>
         <div class="reward-options">
-          <article class="reward-option"><span class="reward-option-icon" aria-hidden="true">€</span><div><strong>€2 έκπτωση διαδρομής</strong><p>Εξαργύρωση με 50 αστέρια</p><button class="redeem-button" id="redeem-discount" type="button">Redeem 50 ★</button></div></article>
-          <article class="reward-option"><span class="reward-option-icon" aria-hidden="true">◷</span><div><strong>5 λεπτά προτεραιότητας</strong><p>Αναμονή σε ώρες αιχμής</p><button class="redeem-button" id="redeem-priority" type="button">Redeem 50 ★</button></div></article>
+          <article class="reward-option"><span class="reward-option-icon" aria-hidden="true">€</span><div><strong>€2 έκπτωση διαδρομής</strong><p>Εξαργύρωση με 50 αστέρια</p><button class="redeem-button" id="redeem-discount" type="button">Εξαργύρωση 50 ★</button></div></article>
+          <article class="reward-option"><span class="reward-option-icon" aria-hidden="true">◷</span><div><strong>5 λεπτά προτεραιότητας</strong><p>Αναμονή σε ώρες αιχμής</p><button class="redeem-button" id="redeem-priority" type="button">Εξαργύρωση 50 ★</button></div></article>
         </div>
       </section>
-      <p class="profile-section-title" data-i18n="accountServices">ACCOUNT &amp; SERVICE</p>
-      <div class="profile-row"><span data-i18n="identityLabel">Student verification</span><span data-i18n="identityValue">Demo only · not connected</span></div>
-      <div class="profile-row"><span data-i18n="billingLabel">Billing</span><span data-i18n="billingValue">Illustrative rates</span></div>
-      <div class="profile-row"><span data-i18n="supportLabel">Local requirements</span><span data-i18n="supportValue">No real vehicle or payment service</span></div>
-      <p class="profile-section-title" data-i18n="recentTrips">RECENT TRIPS</p>
-      <div id="history-list" class="profile-history"><p class="empty-state" data-i18n="emptyHistory">No trips yet.</p></div>
-      <p class="profile-section-title">DEMO DATA</p>
-      <button class="reset-demo-button" id="reset-demo" type="button">Reset Demo Data</button>
+      <p class="profile-section-title" data-i18n="accountServices">ΛΟΓΑΡΙΑΣΜΟΣ &amp; ΥΠΗΡΕΣΙΕΣ</p>
+      <div class="profile-row"><span data-i18n="identityLabel">Φοιτητική ταυτοποίηση</span><span data-i18n="identityValue">Μόνο επίδειξη · χωρίς σύνδεση</span></div>
+      <div class="profile-row"><span data-i18n="billingLabel">Χρέωση</span><span data-i18n="billingValue">Ενδεικτικές τιμές</span></div>
+      <div class="profile-row"><span data-i18n="supportLabel">Τοπικές υπηρεσίες</span><span data-i18n="supportValue">Δεν συνδέεται όχημα ή πληρωμή</span></div>
+      <p class="profile-section-title" data-i18n="recentTrips">ΠΡΟΣΦΑΤΕΣ ΔΙΑΔΡΟΜΕΣ</p>
+      <div id="history-list" class="profile-history"><p class="empty-state" data-i18n="emptyHistory">Δεν υπάρχουν διαδρομές ακόμη.</p></div>
+      <p class="profile-section-title">ΔΕΔΟΜΕΝΑ ΕΠΙΔΕΙΞΗΣ</p>
+      <button class="reset-demo-button" id="reset-demo" type="button">Επαναφορά δεδομένων επίδειξης</button>
     </div>
   </section>
 
   <div class="scrim" id="scrim"></div>
   <section class="vehicle-sheet" id="vehicle-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
     <div class="sheet-handle"></div>
-    <div class="sheet-top"><button class="sheet-back" id="close-sheet" type="button"><span aria-hidden="true">←</span> <span data-i18n="browseCars">Browse other cars</span></button><span class="sheet-tag"><i></i><span data-i18n="vehicleAvailable">Available now</span></span></div>
+    <div class="sheet-top"><button class="sheet-back" id="close-sheet" type="button"><span aria-hidden="true">←</span> <span data-i18n="browseCars">Δείτε άλλα αυτοκίνητα</span></button><span class="sheet-tag"><i></i><span data-i18n="vehicleAvailable">Διαθέσιμο τώρα</span></span></div>
     <div class="sheet-car-art" aria-hidden="true">
       <svg viewBox="0 0 240 120" fill="none"><path d="M30 78c3-10 11-16 21-19l22-7 18-21c4-5 9-7 17-7h50c8 0 14 4 19 11l15 22 17 7c7 3 11 8 13 16v13H29l1-15Z" fill="#dce7d4" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="m82 50 16-19c2-3 6-4 10-4h21v23H82Zm53-23h22c5 0 10 3 13 8l11 15h-46V27Z" fill="#f7f8f2" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M31 70h40m112 0h22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="67" cy="88" r="12" fill="#314438" stroke="#fff" stroke-width="3"/><circle cx="187" cy="88" r="12" fill="#314438" stroke="#fff" stroke-width="3"/><path d="M96 68h21m-10-10v20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M100 58h13" stroke="#a4be5c" stroke-width="3" stroke-linecap="round"/></svg>
     </div>
     <div class="sheet-title-row"><div><h2 id="sheet-title">Volkswagen e-up!</h2><p id="sheet-subtitle">Ηλεκτρικό · αυτόματο · 4 θέσεις</p></div></div>
-    <div class="vehicle-metrics"><div class="vehicle-metric"><span class="metric-label" id="sheet-fuel-label" data-i18n="batteryLabel">Μπαταρία</span><strong id="sheet-battery">85%</strong><span class="metric-progress"><i id="sheet-battery-progress" style="width:85%"></i></span></div><div class="vehicle-metric price-metric"><span class="metric-label" data-i18n="pricingLabel">Demo pricing</span><strong class="sheet-price"><span id="sheet-price">0,19&nbsp;€</span><small> / <span data-i18n="minute">λεπτό</span></small></strong></div></div>
+    <div class="vehicle-metrics"><div class="vehicle-metric"><span class="metric-label" id="sheet-fuel-label" data-i18n="batteryLabel">Μπαταρία</span><strong id="sheet-battery">85%</strong><span class="metric-progress"><i id="sheet-battery-progress" style="width:85%"></i></span></div><div class="vehicle-metric price-metric"><span class="metric-label" data-i18n="pricingLabel">Τιμές επίδειξης</span><strong class="sheet-price"><span id="sheet-price">0,19&nbsp;€</span><small> / <span data-i18n="minute">λεπτό</span></small></strong></div></div>
     <div class="specs"><div class="spec"><strong id="sheet-distance">300 μ.</strong><span data-i18n="walkDistance">Απόσταση με τα πόδια</span></div><div class="spec"><strong id="sheet-range">92 χλμ.</strong><span data-i18n="rangeLabel">Εκτιμώμενη αυτονομία</span></div></div>
-    <p class="sheet-notice" data-i18n="reservationNotice">Reserve for up to 10 minutes. Your demo trip starts when you unlock the car.</p>
-    <button class="primary-button" id="reserve-button" type="button"><span data-i18n="reserveVehicle">Reserve car</span><span aria-hidden="true">→</span></button>
-    <button class="secondary-button" id="cancel-sheet" type="button" data-i18n="browseCars">Browse other cars</button>
+    <p class="sheet-notice" data-i18n="reservationNotice">Κράτηση έως 10 λεπτά. Η δοκιμαστική διαδρομή ξεκινά με το ξεκλείδωμα.</p>
+    <button class="primary-button" id="reserve-button" type="button"><span data-i18n="reserveVehicle">Κράτηση αυτοκινήτου</span><span aria-hidden="true">→</span></button>
+    <button class="secondary-button" id="cancel-sheet" type="button" data-i18n="browseCars">Δείτε άλλα αυτοκίνητα</button>
   </section>
 
   <div class="overlay" id="reservation-overlay">
     <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="reservation-title">
-      <button class="icon-button dialog-close" type="button" data-close="reservation" aria-label="Close reservation" data-i18n-aria="closeReservation">✕</button>
+      <button class="icon-button dialog-close" type="button" data-close="reservation" aria-label="Κλείσιμο κράτησης" data-i18n-aria="closeReservation">✕</button>
       <p class="dialog-kicker">Η ΚΡΑΤΗΣΗ ΕΠΙΒΕΒΑΙΩΘΗΚΕ</p><h2 id="reservation-title" data-i18n="reservationTitle">Το αυτοκίνητο κρατήθηκε για εσάς</h2>
-      <p class="dialog-copy" data-i18n="reservationDescription">Head to the car and start your trip within 10 minutes.</p>
+      <p class="dialog-copy" data-i18n="reservationDescription">Πηγαίνετε στο αυτοκίνητο και ξεκινήστε εντός 10 λεπτών.</p>
       <div class="timer" id="res-timer">10:00</div><p class="reservation-car" id="reservation-car">Volkswagen e-up! · Είσοδος Πατησίων ΟΠΑ</p>
       <section class="mandatory-parking-rules" aria-labelledby="ride-parking-rules-title">
-        <h3 id="ride-parking-rules-title">⚠ Parking Rules &amp; Penalties</h3>
-        <p>🚫 No private garages, underground/enclosed parking, or gated/restricted areas.</p>
-        <p>⚠ Violations: bonus cancellation, temporary account suspension, and towing/relocation fees.</p>
-        <label><input id="agree-parking-rules" type="checkbox"> I have read and agree to the parking rules.</label>
+        <h3 id="ride-parking-rules-title">⚠ Κανόνες στάθμευσης &amp; κυρώσεις</h3>
+        <p>🚫 Απαγορεύονται ιδιωτικά γκαράζ, υπόγειοι/κλειστοί χώροι και περιορισμένες ζώνες.</p>
+        <p>⚠ Παραβάσεις: ακύρωση μπόνους, προσωρινή αναστολή λογαριασμού και χρεώσεις μετακίνησης.</p>
+        <label><input id="agree-parking-rules" type="checkbox"> Έχω διαβάσει και αποδέχομαι τους κανόνες στάθμευσης.</label>
       </section>
-      <button class="primary-button" id="start-trip" type="button" disabled><span data-i18n="unlockCar">Unlock and start trip</span><span aria-hidden="true">→</span></button>
-      <button class="secondary-button" id="cancel-reservation" type="button" data-i18n="cancelReservation">Cancel reservation</button>
-      <p class="reservation-note" data-i18n="prototypeNotice">Prototype only. This will not unlock a real vehicle.</p>
+      <button class="primary-button" id="start-trip" type="button" disabled><span data-i18n="unlockCar">Ξεκλείδωμα και έναρξη</span><span aria-hidden="true">→</span></button>
+      <button class="secondary-button" id="cancel-reservation" type="button" data-i18n="cancelReservation">Ακύρωση κράτησης</button>
+      <p class="reservation-note" data-i18n="prototypeNotice">Μόνο για επίδειξη. Δεν ξεκλειδώνει πραγματικό όχημα.</p>
     </section>
   </div>
 
@@ -362,53 +362,53 @@
       <span class="trip-status" id="trip-status" aria-live="polite"><i></i><span data-i18n="tripStatus">Το αυτοκίνητο ξεκλειδώθηκε · Οδηγείτε με ασφάλεια</span></span>
       <p class="dialog-copy" id="trip-car-name" style="margin-bottom:5px">VW e-Up!</p>
       <div class="trip-cost" id="trip-cost">0,00&nbsp;€</div><p class="trip-detail"><span data-i18n="tripDuration">Διάρκεια</span> <span id="trip-duration">00:00</span> · <span id="trip-rate">0,19&nbsp;€</span> / <span data-i18n="minute">λεπτό</span></p>
-      <p class="trip-parking-countdown" id="temporary-parking-countdown" hidden><span id="temporary-parking-label" data-i18n="temporaryParkingRemaining">Temporary parking remaining</span><strong id="temporary-parking-time">10:00</strong></p>
-      <div class="trip-actions" id="trip-actions"><button class="pause-button" id="temporary-parking" type="button">Ⅱ <span data-i18n="startTemporaryParking">Start temporary parking</span></button><button class="primary-button" id="return-vehicle" type="button" data-i18n="returnVehicle">Return car</button></div>
-      <p class="reservation-note" data-i18n="parkingNotice">Return the car to an approved UniLoop parking area. No real vehicle is connected.</p>
+      <p class="trip-parking-countdown" id="temporary-parking-countdown" hidden><span id="temporary-parking-label" data-i18n="temporaryParkingRemaining">Υπόλοιπος χρόνος στάθμευσης</span><strong id="temporary-parking-time">10:00</strong></p>
+      <div class="trip-actions" id="trip-actions"><button class="pause-button" id="temporary-parking" type="button">Ⅱ <span data-i18n="startTemporaryParking">Προσωρινή στάθμευση</span></button><button class="primary-button" id="return-vehicle" type="button" data-i18n="returnVehicle">Επιστροφή αυτοκινήτου</button></div>
+      <p class="reservation-note" data-i18n="parkingNotice">Επιστρέψτε το αυτοκίνητο σε εγκεκριμένο χώρο UniLoop. Δεν είναι συνδεδεμένο πραγματικό όχημα.</p>
     </section>
   </div>
 
   <div class="overlay" id="return-overlay">
     <section class="dialog return-dialog" role="dialog" aria-modal="true" aria-labelledby="return-title">
-      <p class="dialog-kicker"><span data-i18n="returnKicker">RETURN VEHICLE</span> · <span id="return-step-count">1 / 3</span></p><h2 id="return-title" data-i18n="returnTitle">Return your car</h2>
+      <p class="dialog-kicker"><span data-i18n="returnKicker">ΕΠΙΣΤΡΟΦΗ ΟΧΗΜΑΤΟΣ</span> · <span id="return-step-count">1 / 3</span></p><h2 id="return-title" data-i18n="returnTitle">Επιστρέψτε το αυτοκίνητο</h2>
       <p class="dialog-copy" id="return-car-name"></p>
-      <p class="return-reminder">⚠ Reminder: return to legal public street parking only. Private garages, enclosed/underground parking, and gated areas are prohibited.</p>
-      <p class="stars-receipt" id="return-stars-receipt" hidden>+10 ★ Added!</p>
+      <p class="return-reminder">⚠ Υπενθύμιση: επιστρέψτε μόνο σε νόμιμη δημόσια θέση. Απαγορεύονται ιδιωτικά γκαράζ, κλειστοί/υπόγειοι χώροι και περιορισμένες ζώνες.</p>
+      <p class="stars-receipt" id="return-stars-receipt" hidden>+10 ★ Προστέθηκαν!</p>
       <div class="return-step active" id="return-step-location">
-        <label class="zone-demo-switch"><input id="parking-zone-toggle" type="checkbox"> Demo GPS check: Toggle to simulate a restricted zone</label>
-        <p class="zone-verification valid" id="zone-verification" role="status">✓ Valid Street Parking Zone · AI-recommended spot: +10 ★</p>
-        <label class="return-field" for="return-parking"><span data-i18n="returnLocationLabel">Choose a return location</span>
+        <label class="zone-demo-switch"><input id="parking-zone-toggle" type="checkbox"> Έλεγχος GPS επίδειξης: ενεργοποιήστε για περιορισμένη ζώνη</label>
+        <p class="zone-verification valid" id="zone-verification" role="status">✓ Έγκυρη δημόσια θέση · προτεινόμενο σημείο: +10 ★</p>
+        <label class="return-field" for="return-parking"><span data-i18n="returnLocationLabel">Επιλέξτε τοποθεσία επιστροφής</span>
           <select id="return-parking">
-            <option value="" data-i18n="returnLocationPlaceholder">Select parking type</option>
-            <option value="public-street" data-i18n="parkingPublicStreet">Legal, accessible public street parking in an allowed zone</option>
-            <option value="outside-zone" data-i18n="parkingOutsideZone">Outside an allowed zone</option>
+            <option value="" data-i18n="returnLocationPlaceholder">Επιλέξτε τύπο στάθμευσης</option>
+            <option value="public-street" data-i18n="parkingPublicStreet">Νόμιμη δημόσια θέση σε επιτρεπόμενη ζώνη</option>
+            <option value="outside-zone" data-i18n="parkingOutsideZone">Εκτός επιτρεπόμενης ζώνης</option>
           </select>
         </label>
-        <p class="return-feedback warning" role="note" data-i18n="parkingForbiddenWarning">⚠ Private garages, underground or enclosed parking, and gated or access-restricted areas are prohibited.</p>
-        <p class="return-feedback" id="return-location-feedback" role="status" data-i18n="parkingStatusPrompt">Choose a location to continue. Live location checks are not available in this demo.</p>
-        <p class="ai-bonus-preview" id="ai-bonus-preview">★ This AI-recommended drop-off earns +10 stars once per ride.</p>
-        <p class="return-feedback" data-i18n="returnLocationDisclosure">Location selection is a demo attestation, not a GPS or parking-space verification.</p>
-        <button class="primary-button" id="continue-to-photo" type="button" data-i18n="continueToPhoto" disabled>Continue to photo →</button>
+        <p class="return-feedback warning" role="note" data-i18n="parkingForbiddenWarning">⚠ Απαγορεύονται ιδιωτικά γκαράζ, υπόγειοι ή κλειστοί χώροι και περιορισμένες ζώνες.</p>
+        <p class="return-feedback" id="return-location-feedback" role="status" data-i18n="parkingStatusPrompt">Επιλέξτε τοποθεσία για να συνεχίσετε. Δεν υπάρχει ζωντανός έλεγχος θέσης σε αυτή την επίδειξη.</p>
+        <p class="ai-bonus-preview" id="ai-bonus-preview">★ Αυτό το προτεινόμενο σημείο επιστροφής δίνει +10 αστέρια μία φορά ανά διαδρομή.</p>
+        <p class="return-feedback" data-i18n="returnLocationDisclosure">Η επιλογή τοποθεσίας είναι δήλωση επίδειξης, όχι επαλήθευση GPS ή θέσης.</p>
+        <button class="primary-button" id="continue-to-photo" type="button" data-i18n="continueToPhoto" disabled>Συνέχεια στη φωτογραφία →</button>
       </div>
       <div class="return-step" id="return-step-photo">
-        <label class="return-field"><span data-i18n="returnPhotoLabel">Take a return photo</span>
-          <span class="return-feedback" data-i18n="returnPhotoInstructions">Use the camera to clearly show the license plate and the parking position with its surroundings.</span>
-          <span class="return-photo"><input id="return-photo" type="file" accept="image/*" capture="environment" aria-label="Take a clear return photo showing the license plate and surroundings" data-i18n-aria="returnPhotoAria"><img class="return-photo-preview" id="return-photo-preview" alt="Selected return photo preview" aria-label="Selected return photo preview" data-i18n-aria="returnPhotoPreview"><button class="retake-photo" id="retake-photo" type="button" hidden>Retake Photo</button></span>
+        <label class="return-field"><span data-i18n="returnPhotoLabel">Φωτογραφίστε το όχημα</span>
+          <span class="return-feedback" data-i18n="returnPhotoInstructions">Χρησιμοποιήστε την κάμερα για να φαίνονται καθαρά η πινακίδα και η θέση στάθμευσης με τον περιβάλλοντα χώρο.</span>
+          <span class="return-photo"><input id="return-photo" type="file" accept="image/*" capture="environment" aria-label="Τραβήξτε καθαρή φωτογραφία επιστροφής με πινακίδα και περιβάλλοντα χώρο" data-i18n-aria="returnPhotoAria"><img class="return-photo-preview" id="return-photo-preview" alt="Προεπισκόπηση φωτογραφίας επιστροφής" aria-label="Προεπισκόπηση φωτογραφίας επιστροφής" data-i18n-aria="returnPhotoPreview"><button class="retake-photo" id="retake-photo" type="button" hidden>Νέα φωτογραφία</button></span>
         </label>
-        <p class="return-feedback" id="return-photo-feedback" role="status" data-i18n="returnPhotoRequired">A photo is required before continuing.</p>
-        <p class="return-feedback" data-i18n="returnPhotoDisclosure">This demo only checks that an image was selected; it does not upload or verify the photo.</p>
-        <div class="return-actions"><button class="pause-button" id="back-to-location" type="button" data-i18n="backToLocation">Back</button><button class="primary-button" id="continue-to-checklist" type="button" disabled>Confirm Photo &amp; Continue →</button></div>
+        <p class="return-feedback" id="return-photo-feedback" role="status" data-i18n="returnPhotoRequired">Απαιτείται φωτογραφία για να συνεχίσετε.</p>
+        <p class="return-feedback" data-i18n="returnPhotoDisclosure">Η επίδειξη ελέγχει μόνο ότι επιλέχθηκε εικόνα· δεν τη μεταφορτώνει ούτε την επαληθεύει.</p>
+        <div class="return-actions"><button class="pause-button" id="back-to-location" type="button" data-i18n="backToLocation">Πίσω</button><button class="primary-button" id="continue-to-checklist" type="button" disabled>Επιβεβαίωση φωτογραφίας &amp; συνέχεια →</button></div>
       </div>
       <div class="return-step" id="return-step-lock">
-        <label class="return-check-option"><input id="confirm-belongings" type="checkbox"><span data-i18n="belongingsCheck">I have removed all my personal belongings from the car.</span></label>
-        <p class="return-feedback" data-i18n="lockDisclosure">The lock action below is simulated; no real vehicle is connected.</p>
-        <button class="pause-button" id="lock-vehicle" type="button" disabled><span data-i18n="lockVehicle">Lock car</span></button>
-        <p class="return-feedback hidden" id="return-lock-status" role="status" data-i18n="lockSimulated">Demo lock confirmed. No real vehicle was locked.</p>
-        <button class="primary-button" id="confirm-return" type="button" disabled>Confirm &amp; End Ride</button>
-        <button class="pause-button" id="back-to-photo" type="button" data-i18n="backToPhoto">Back to photo</button>
+        <label class="return-check-option"><input id="confirm-belongings" type="checkbox"><span data-i18n="belongingsCheck">Έχω πάρει όλα τα προσωπικά μου αντικείμενα από το αυτοκίνητο.</span></label>
+        <p class="return-feedback" data-i18n="lockDisclosure">Το κλείδωμα παρακάτω είναι προσομοίωση· δεν είναι συνδεδεμένο πραγματικό όχημα.</p>
+        <button class="pause-button" id="lock-vehicle" type="button" disabled><span data-i18n="lockVehicle">Κλείδωμα αυτοκινήτου</span></button>
+        <p class="return-feedback hidden" id="return-lock-status" role="status" data-i18n="lockSimulated">Επιβεβαιώθηκε το δοκιμαστικό κλείδωμα. Δεν κλειδώθηκε πραγματικό όχημα.</p>
+        <button class="primary-button" id="confirm-return" type="button" disabled>Επιβεβαίωση &amp; λήξη διαδρομής</button>
+        <button class="pause-button" id="back-to-photo" type="button" data-i18n="backToPhoto">Πίσω στη φωτογραφία</button>
       </div>
-      <p class="return-policy" data-i18n="returnPolicyNotice">Confirmed violations may cancel stars and temporarily block bookings during review; relocation fees follow published rates, and serious or repeated cases may lead to longer suspension. Users must see the reason and recovery conditions and be able to appeal. GPS alone is not proof. This demo does not enforce these policies.</p>
-      <button class="secondary-button" id="back-to-trip" type="button" data-i18n="backToTrip">Back to trip</button>
+      <p class="return-policy" data-i18n="returnPolicyNotice">Οι επιβεβαιωμένες παραβάσεις μπορεί να ακυρώσουν αστέρια και να περιορίσουν προσωρινά κρατήσεις. Αυτό είναι δοκιμαστικό περιβάλλον και δεν εφαρμόζει πραγματικές κυρώσεις.</p>
+      <button class="secondary-button" id="back-to-trip" type="button" data-i18n="backToTrip">Επιστροφή στη διαδρομή</button>
     </section>
   </div>
 
@@ -418,11 +418,11 @@
       <h2 id="summary-title" data-i18n="summaryTitle">Η διαδρομή ολοκληρώθηκε</h2><p class="dialog-copy" data-i18n="summaryDescription">Η δοκιμαστική διαδρομή ολοκληρώθηκε. Δεν έγινε καμία χρέωση.</p>
       <div class="summary-total"><span data-i18n="tripFare">Κόστος διαδρομής</span><strong id="summary-cost">0,00&nbsp;€</strong></div>
       <div class="summary-extras"><span><span data-i18n="tripDuration">Διάρκεια</span> <strong id="summary-duration">00:00</strong></span><span><strong id="summary-points-earned">+0</strong> <span data-i18n="pointsEarned">αστέρια</span></span></div>
-      <p class="stars-receipt" id="stars-receipt" hidden>+10 ★ Added!</p>
-      <p class="stars-receipt" id="discount-receipt" hidden>€2 ride discount applied!</p>
-      <div class="summary-return"><span><span data-i18n="receiptVehicle">Vehicle</span>: <strong id="summary-vehicle"></strong></span><span><span data-i18n="receiptParking">Return location</span>: <strong id="summary-parking"></strong></span><span><span data-i18n="receiptReward">Reward point</span>: <strong id="summary-reward"></strong></span></div>
-      <p class="reservation-note" data-i18n="returnCompletedNotice">The car is available again. A later trip requires a new reservation.</p>
-      <button class="primary-button" id="back-to-map" type="button"><span data-i18n="backToMap">Back to map</span><span aria-hidden="true">→</span></button>
+      <p class="stars-receipt" id="stars-receipt" hidden>+10 ★ Προστέθηκαν!</p>
+      <p class="stars-receipt" id="discount-receipt" hidden>Εφαρμόστηκε έκπτωση διαδρομής €2!</p>
+      <div class="summary-return"><span><span data-i18n="receiptVehicle">Όχημα</span>: <strong id="summary-vehicle"></strong></span><span><span data-i18n="receiptParking">Τοποθεσία επιστροφής</span>: <strong id="summary-parking"></strong></span><span><span data-i18n="receiptReward">Σημείο επιβράβευσης</span>: <strong id="summary-reward"></strong></span></div>
+      <p class="reservation-note" data-i18n="returnCompletedNotice">Το αυτοκίνητο είναι ξανά διαθέσιμο. Για επόμενη διαδρομή απαιτείται νέα κράτηση.</p>
+      <button class="primary-button" id="back-to-map" type="button"><span data-i18n="backToMap">Επιστροφή στον χάρτη</span><span aria-hidden="true">→</span></button>
     </section>
   </div>
 

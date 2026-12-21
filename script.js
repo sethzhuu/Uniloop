@@ -5,7 +5,7 @@
       ["UL031","BMW iX1","Black","Large/SUV",5,"Automatic","Electric",32,50],["UL032","Mercedes-Benz GLA","Silver","Large/SUV",5,"Automatic","Hybrid",29,50],["UL033","Audi Q5","Blue","Large/SUV",5,"Automatic","Hybrid",31,50],["UL034","Kia EV6","Red","Large/SUV",5,"Automatic","Electric",28,50],["UL035","Ford Kuga","Green","Large/SUV",5,"Automatic","Hybrid",27,50],["UL036","Tesla Model Y","Black","Large/SUV",5,"Automatic","Electric",34,70],["UL037","BMW X3","White","Large/SUV",5,"Automatic","Petrol",33,70],["UL038","Audi Q7","Silver","Large/SUV",7,"Automatic","Hybrid",38,70],["UL039","Volvo XC90","Blue","Large/SUV",7,"Automatic","Hybrid",36,70],["UL040","Mercedes-Benz EQE SUV","Red","Large/SUV",5,"Automatic","Electric",40,70]
     ];
     const markerPositions = [[12,18],[22,30],[32,42],[42,54],[52,66],[62,78],[72,20],[82,32],[18,58],[28,70],[38,82],[48,24],[58,36],[68,48],[78,60],[88,72],[15,88],[25,14],[35,26],[45,38],[55,50],[65,62],[75,74],[85,86],[10,45],[20,57],[30,69],[40,81],[50,15],[60,27],[70,39],[80,51],[90,63],[14,76],[24,88],[34,10],[44,22],[54,34],[64,46],[74,58]];
-    const places = ["AUEB Patission entrance","Victoria metro station","Pedion tou Areos","Evelpidon Street","National Museum","Averof Street"];
+    const places = ["Είσοδος Πατησίων ΟΠΑ","Σταθμός μετρό Βικτώρια","Πεδίον του Άρεως","Οδός Ευελπίδων","Εθνικό Μουσείο","Οδός Αβέρωφ"];
     const vehicles = fleetData.map(([id,name,color,size,seats,transmission,fuelType,hourlyPrice,unlockStars], index) => {
       const [x,y] = markerPositions[index];
       const placeName = places[index % places.length];
@@ -73,10 +73,13 @@
     let reservationInterval = null;
     let tripInterval = null;
     let tripStartedAt = 0;
+    let reservationEndAt = 0;
     const temporaryParkingLimitMs = 10 * 60 * 1000;
     let temporaryParkingStartedAt = 0;
     let temporaryParkingUsedMs = 0;
     let isTemporaryParking = false;
+    let activeRideReturning = false;
+    let restoredActiveRide = false;
     let returnPhotoUrl = null;
     let returnPhotoConfirmed = false;
     let isVehicleLocked = false;
@@ -219,6 +222,7 @@
     }
 
     function maybeStartTour(pageId) {
+      if (restoredActiveRide) return;
       if (isTourSkipped() || readTourSeen().includes(pageId)) return;
       startTour(pageId);
     }
@@ -288,18 +292,18 @@
         target.scrollIntoView({ behavior: "smooth", block: "center", inline: "nearest" });
       }
 
-      document.getElementById("coach-progress").textContent = `Step ${tourState.stepIndex + 1} of ${tourSteps.length}`;
+      document.getElementById("coach-progress").textContent = `Βήμα ${tourState.stepIndex + 1} από ${tourSteps.length}`;
       document.getElementById("coach-copy").textContent = targetConfig.copy;
-      document.getElementById("coach-title").textContent = step.id === "welcome" ? "UniLoop Athens"
-        : step.id === "home" ? "Home & Map"
-        : step.id === "vehicle" ? "Vehicle Details"
-        : step.id === "ride" ? "Active Ride"
-        : step.id === "return" ? "Smart Return"
-        : "Rewards";
+      document.getElementById("coach-title").textContent = step.id === "welcome" ? "UniLoop Αθήνα"
+        : step.id === "home" ? "Αρχική & Χάρτης"
+        : step.id === "vehicle" ? "Λεπτομέρειες οχήματος"
+        : step.id === "ride" ? "Ενεργή διαδρομή"
+        : step.id === "return" ? "Έξυπνη επιστροφή"
+        : "Ανταμοιβές";
       document.getElementById("coach-next-label").textContent =
         tourState.stepIndex === tourSteps.length - 1 && tourState.targetIndex === step.targets.length - 1
-          ? "Got it ✓"
-          : "Next →";
+          ? "Κατανοητό ✓"
+          : "Επόμενο →";
 
       window.requestAnimationFrame(() => positionTourCard(target));
     }
@@ -365,6 +369,17 @@
       });
     }
 
+    const displayLabels = {
+      Any: "Όλα", White: "Λευκό", Black: "Μαύρο", Silver: "Ασημί", Red: "Κόκκινο", Blue: "Μπλε", Green: "Πράσινο",
+      Compact: "Μικρό", Medium: "Μεσαίο", "Large/SUV": "Μεγάλο/SUV",
+      Automatic: "Αυτόματο", Manual: "Χειροκίνητο", Electric: "Ηλεκτρικό", Hybrid: "Υβριδικό", Petrol: "Βενζίνη",
+      "Campus commute": "Μετακίνηση στη σχολή", "Group outing": "Ομαδική έξοδος", "Errands/Shopping": "Δουλειές/Ψώνια", "Weekend trip": "Εκδρομή Σαββατοκύριακου"
+    };
+
+    function displayLabel(value) {
+      return displayLabels[value] || value;
+    }
+
     function formatCurrency(amount) {
       return currencyFormatters[language].format(amount);
     }
@@ -404,10 +419,10 @@
 
     function matchedPreferenceLabels(vehicle) {
       const labels = [];
-      if (preferenceState.color && vehicle.color === preferenceState.color) labels.push(preferenceState.color);
-      if (preferenceState.size && vehicle.size === preferenceState.size) labels.push(preferenceState.size);
-      if (preferenceState.seats && vehicle.seats === Number(preferenceState.seats)) labels.push(`${vehicle.seats} seats`);
-      if (preferenceState.drive && (preferenceState.drive === "Electric" ? vehicle.fuelType === "Electric" : vehicle.transmission === preferenceState.drive)) labels.push(preferenceState.drive);
+      if (preferenceState.color && vehicle.color === preferenceState.color) labels.push(displayLabel(preferenceState.color));
+      if (preferenceState.size && vehicle.size === preferenceState.size) labels.push(displayLabel(preferenceState.size));
+      if (preferenceState.seats && vehicle.seats === Number(preferenceState.seats)) labels.push(`${vehicle.seats} θέσεις`);
+      if (preferenceState.drive && (preferenceState.drive === "Electric" ? vehicle.fuelType === "Electric" : vehicle.transmission === preferenceState.drive)) labels.push(displayLabel(preferenceState.drive));
       return labels;
     }
 
@@ -485,11 +500,11 @@
       const locked = visibleVehicles.filter((vehicle) => vehicle.unlockStars > starsBalance);
       const lockedJumpButton = document.getElementById("locked-jump-button");
       lockedJumpButton.hidden = locked.length === 0;
-      lockedJumpButton.textContent = `🔒 ${locked.length} locked cars`;
+      lockedJumpButton.textContent = `🔒 ${locked.length} κλειδωμένα οχήματα`;
       if (unlocked.length) {
         const heading = document.createElement("h3");
         heading.className = "vehicle-section-heading";
-        heading.textContent = "Unlocked vehicles";
+        heading.textContent = "Διαθέσιμα οχήματα";
         vehicleList.append(heading);
       }
       const modelTopUnlocked = knnModel
@@ -506,12 +521,12 @@
         card.setAttribute("aria-label", t("viewCarAria", { name: vehicle.name }));
         const reasonTags = matchedPreferenceLabels(vehicle).map((label) => `<span class="reason-tag">${label}</span>`).join("");
         card.innerHTML = `<span class="car-thumb">${carIcon}</span><span class="car-info">
-          ${hasPreferences() && knnModel ? `<span class="match-row">${isTop ? '<b class="recommendation-badge">Top Match</b>' : (isRecommended ? '<b class="recommendation-badge">Recommended</b>' : '')}<b class="match-score">${Math.round(modelResult.score * 100)}% predicted booking chance</b></span>` : ""}
+          ${hasPreferences() && knnModel ? `<span class="match-row">${isTop ? '<b class="recommendation-badge">Κορυφαία επιλογή</b>' : (isRecommended ? '<b class="recommendation-badge">Προτείνεται</b>' : '')}<b class="match-score">${Math.round(modelResult.score * 100)}% πιθανότητα κράτησης</b></span>` : ""}
           <strong>${vehicle.name}</strong>
-          <span class="vehicle-attributes"><i class="color-dot" style="--color-dot:${vehicleColor(vehicle.color)}"></i>${vehicle.color} · ${vehicle.size} · ${vehicle.seats} seats</span>
-          <span>${vehicle.transmission} · ${vehicle.fuelType}</span>
-          ${reasonTags ? `<span class="reason-tags">Matches: ${reasonTags}</span>` : ""}
-          ${hasPreferences() && knnModel ? `<span>${modelResult.booked} of ${modelResult.voters} similar students booked this car</span>` : ""}
+          <span class="vehicle-attributes"><i class="color-dot" style="--color-dot:${vehicleColor(vehicle.color)}"></i>${displayLabel(vehicle.color)} · ${displayLabel(vehicle.size)} · ${vehicle.seats} θέσεις</span>
+          <span>${displayLabel(vehicle.transmission)} · ${displayLabel(vehicle.fuelType)}</span>
+          ${reasonTags ? `<span class="reason-tags">Ταιριάζει σε: ${reasonTags}</span>` : ""}
+          ${hasPreferences() && knnModel ? `<span>${modelResult.booked} από τους ${modelResult.voters} παρόμοιους φοιτητές έκλεισαν αυτό το όχημα</span>` : ""}
           ${vehicle.electric
             ? `<span><b>● ${vehicle.battery}%</b> ${t("batteryAndWalk", { distance: formatDistance(vehicle.distance) })}</span>`
             : `<span><b>● ${vehicle.fuelLevel}%</b> καύσιμο · ${formatDistance(vehicle.distance)} με τα πόδια</span>`}
@@ -524,7 +539,7 @@
         const heading = document.createElement("h3");
         heading.id = "locked-section";
         heading.className = "vehicle-section-heading locked-heading locked-section-heading";
-        heading.textContent = "Locked · earn more stars";
+        heading.textContent = "Κλειδωμένα · κερδίστε περισσότερα αστέρια";
         vehicleList.append(heading);
       }
       locked.forEach((vehicle) => {
@@ -533,11 +548,11 @@
         card.className = "vehicle-card locked-card";
         card.innerHTML = `<span class="car-thumb">${carIcon}</span><span class="car-info">
           <strong>${vehicle.name}</strong>
-          <span class="vehicle-attributes"><i class="color-dot" style="--color-dot:${vehicleColor(vehicle.color)}"></i>${vehicle.color} · ${vehicle.size} · ${vehicle.seats} seats</span>
-          <span>${vehicle.transmission} · ${vehicle.fuelType}</span>
-          <span class="unlock-requirement">★ ${vehicle.unlockStars} stars required · earn ${Math.max(0, vehicle.unlockStars - starsBalance)} more to unlock</span>
+          <span class="vehicle-attributes"><i class="color-dot" style="--color-dot:${vehicleColor(vehicle.color)}"></i>${displayLabel(vehicle.color)} · ${displayLabel(vehicle.size)} · ${vehicle.seats} θέσεις</span>
+          <span>${displayLabel(vehicle.transmission)} · ${displayLabel(vehicle.fuelType)}</span>
+          <span class="unlock-requirement">★ Απαιτούνται ${vehicle.unlockStars} αστέρια · κερδίστε ${Math.max(0, vehicle.unlockStars - starsBalance)} ακόμη για ξεκλείδωμα</span>
         </span><span class="car-price">${formatCurrency(vehicle.hourlyPrice)}<small>/ώρα</small><br>${formatCurrency(vehicle.price)}<small>/λεπτό</small></span>`;
-        card.addEventListener("click", () => showToast(`Earn ${vehicle.unlockStars - starsBalance} more stars to unlock ${vehicle.name}.`));
+        card.addEventListener("click", () => showToast(`Κερδίστε ${vehicle.unlockStars - starsBalance} ακόμη αστέρια για ξεκλείδωμα του ${vehicle.name}.`));
         vehicleList.append(card);
       });
       document.getElementById("dashboard-car-count").textContent = availableVehicles.length;
@@ -555,7 +570,7 @@
     function updateMapZoom() {
       document.getElementById("map-zoom-layer").style.transform = `scale(${mapZoom})`;
       document.getElementById("map-markers-layer").style.transform = `scale(${mapZoom})`;
-      document.getElementById("map-scale").textContent = `${Math.round(200 / mapZoom)} m`;
+      document.getElementById("map-scale").textContent = `${Math.round(200 / mapZoom)} μ.`;
     }
 
     function changeMapZoom(amount) {
@@ -601,7 +616,7 @@
         const detail = document.createElement("span");
         detail.textContent = `${ride.vehicle} · ${ride.date}`;
         const fare = document.createElement("span");
-        fare.textContent = `${formatCurrency(ride.cost)}${ride.discount ? " · €2 discount applied" : ""} · +${ride.stars} ★`;
+        fare.textContent = `${formatCurrency(ride.cost)}${ride.discount ? " · εφαρμόστηκε έκπτωση €2" : ""} · +${ride.stars} ★`;
         row.append(detail, fare);
         historyList.append(row);
       });
@@ -675,21 +690,57 @@
       return `${String(minutes).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
     }
 
+    function persistActiveRide() {
+      try {
+        if (!activeVehicle || (!reservationEndAt && !tripStartedAt)) {
+          localStorage.removeItem("uniloop_active_ride");
+          return;
+        }
+        const state = {
+          phase: tripStartedAt ? "trip" : "reservation",
+          vehicleId: activeVehicle.id,
+          reservationEndAt,
+          tripStartedAt,
+          temporaryParkingUsedMs,
+          temporaryParkingStartedAt: isTemporaryParking ? temporaryParkingStartedAt : 0,
+          isTemporaryParking,
+          returnRewardCredited,
+          returning: activeRideReturning
+        };
+        localStorage.setItem("uniloop_active_ride", JSON.stringify(state));
+      } catch (error) {
+        console.warn("Could not save the active UniLoop ride.", error);
+      }
+    }
+
+    function clearActiveRide() {
+      reservationEndAt = 0;
+      tripStartedAt = 0;
+      temporaryParkingStartedAt = 0;
+      temporaryParkingUsedMs = 0;
+      isTemporaryParking = false;
+      activeRideReturning = false;
+      try { localStorage.removeItem("uniloop_active_ride"); } catch (error) {}
+    }
+
     function startReservation() {
       if (!loggedIn) {
         showWelcome();
-        showToast("Sign in with a university academic email to reserve a car.");
+        showToast("Συνδεθείτε με ακαδημαϊκό email πανεπιστημίου για να κρατήσετε όχημα.");
         return;
       }
       closeSheet();
       reservationSeconds = 600;
+      reservationEndAt = Date.now() + reservationSeconds * 1000;
+      tripStartedAt = 0;
+      persistActiveRide();
       document.getElementById("agree-parking-rules").checked = false;
       document.getElementById("start-trip").disabled = true;
       document.getElementById("res-timer").textContent = formatTime(reservationSeconds);
       showOverlay("reservation");
       window.clearInterval(reservationInterval);
       reservationInterval = window.setInterval(() => {
-        reservationSeconds -= 1;
+        reservationSeconds = Math.max(0, Math.ceil((reservationEndAt - Date.now()) / 1000));
         document.getElementById("res-timer").textContent = formatTime(reservationSeconds);
         if (reservationSeconds <= 0) cancelReservation(true);
       }, 1000);
@@ -699,28 +750,32 @@
       window.clearInterval(reservationInterval);
       reservationInterval = null;
       hideOverlays();
+      clearActiveRide();
       if (expired) showToast(t("reservationExpired"));
       else showToast(t("reservationCancelled"));
     }
 
     function startTrip() {
       if (!loggedIn) {
-        showToast("Sign in with a university academic email before starting a ride.");
+        showToast("Συνδεθείτε με ακαδημαϊκό email πανεπιστημίου πριν ξεκινήσετε διαδρομή.");
         return;
       }
       if (!document.getElementById("agree-parking-rules").checked) {
-        showToast("Read and agree to the parking rules before unlocking.");
+        showToast("Διαβάστε και αποδεχτείτε τους κανόνες στάθμευσης πριν το ξεκλείδωμα.");
         return;
       }
       window.clearInterval(reservationInterval);
       reservationInterval = null;
       resetReturnFlow();
       tripStartedAt = Date.now();
+      reservationEndAt = 0;
       temporaryParkingStartedAt = 0;
       temporaryParkingUsedMs = 0;
       isTemporaryParking = false;
       tripCompleted = false;
       returnRewardCredited = false;
+      activeRideReturning = false;
+      persistActiveRide();
       document.getElementById("trip-car-name").textContent = activeVehicle.name;
       document.getElementById("trip-rate").textContent = formatCurrency(activeVehicle.price);
       document.getElementById("trip-status").innerHTML = `<i></i>${t("tripStatus")}`;
@@ -742,6 +797,7 @@
         temporaryParkingUsedMs = temporaryParkingLimitMs;
         temporaryParkingStartedAt = 0;
         isTemporaryParking = false;
+        persistActiveRide();
       }
 
       const elapsed = tripElapsedSeconds();
@@ -771,6 +827,7 @@
         temporaryParkingStartedAt = Date.now();
         isTemporaryParking = true;
       }
+      persistActiveRide();
       updateTripUI();
     }
 
@@ -781,6 +838,8 @@
         isTemporaryParking = false;
         updateTripUI();
       }
+      activeRideReturning = true;
+      persistActiveRide();
       document.getElementById("return-car-name").textContent = `${activeVehicle.name} · ${activeVehicle.place.el}`;
       showOverlay("return");
     }
@@ -809,8 +868,8 @@
       locationFeedback.classList.toggle("warning", Boolean(invalidLocation));
       locationFeedback.setAttribute("role", invalidLocation ? "alert" : "status");
       zoneVerification.textContent = locationAllowed
-        ? "✓ Valid Street Parking Zone · AI-recommended spot: +10 ★"
-        : "⚠ Restricted Zone Detected (Enclosed/Private Parking) · Move the vehicle before ending the ride.";
+        ? "✓ Έγκυρη δημόσια θέση · προτεινόμενο σημείο: +10 ★"
+        : "⚠ Ανιχνεύθηκε περιορισμένη ζώνη (κλειστός/ιδιωτικός χώρος) · Μετακινήστε το όχημα πριν ολοκληρώσετε.";
       zoneVerification.classList.toggle("valid", locationAllowed);
       zoneVerification.classList.toggle("warning", !locationAllowed);
       document.getElementById("ai-bonus-preview").hidden = !locationAllowed;
@@ -882,14 +941,16 @@
         returnRewardCredited = true;
         starsBalance += 10;
         persistState();
+        persistActiveRide();
         renderRewardBalance();
         const receipt = document.getElementById("return-stars-receipt");
         receipt.hidden = false;
         receipt.classList.remove("celebrate");
         void receipt.offsetWidth;
         receipt.classList.add("celebrate");
-        showToast("+10 ★ Added!");
+        showToast("+10 ★ προστέθηκαν!");
       }
+      persistActiveRide();
       updateReturnRequirements();
       setReturnStep(3);
     }
@@ -903,6 +964,8 @@
 
     function leaveReturnFlow() {
       isVehicleLocked = false;
+      activeRideReturning = false;
+      persistActiveRide();
       document.getElementById("return-lock-status").classList.add("hidden");
       updateReturnRequirements();
       showOverlay("trip");
@@ -932,10 +995,10 @@
       document.getElementById("summary-points-earned").textContent = `+${starsEarned}`;
       document.getElementById("summary-vehicle").textContent = activeVehicle.name;
       document.getElementById("summary-parking").textContent = document.getElementById("return-parking").selectedOptions[0].textContent;
-      document.getElementById("summary-reward").textContent = starsEarned ? "AI-recommended drop-off" : t("receiptNoReward");
+      document.getElementById("summary-reward").textContent = starsEarned ? "Προτεινόμενο σημείο επιστροφής" : t("receiptNoReward");
       document.getElementById("stars-receipt").hidden = !starsEarned;
       document.getElementById("discount-receipt").hidden = discountApplied <= 0;
-      if (discountApplied > 0) document.getElementById("discount-receipt").textContent = `€${discountApplied.toFixed(2)} ride discount applied!`;
+      if (discountApplied > 0) document.getElementById("discount-receipt").textContent = `Εφαρμόστηκε έκπτωση διαδρομής €${discountApplied.toFixed(2)}!`;
       document.getElementById("profile-trips").textContent = totalTrips;
       document.getElementById("profile-distance").textContent = `${formatNumber(totalDistance, 1)} χλμ.`;
       const date = new Intl.DateTimeFormat("el-GR", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }).format(new Date());
@@ -945,6 +1008,7 @@
         pendingRideDiscount = 0;
         try { localStorage.removeItem("uniloop_pending_ride_discount"); } catch (error) {}
       }
+      clearActiveRide();
       persistState();
       renderRewardBalance();
       renderHistory();
@@ -993,7 +1057,7 @@
 
     function enterApp() {
       if (!loggedIn) {
-        showToast("UniLoop is for university students. Sign in with an academic email or choose demo access.");
+        showToast("Το UniLoop απευθύνεται σε φοιτητές. Συνδεθείτε με ακαδημαϊκό email ή επιλέξτε δοκιμαστική πρόσβαση.");
         document.getElementById("student-email").focus();
         return;
       }
@@ -1020,7 +1084,7 @@
       const emailDomain = email.trim().toLowerCase().split("@").pop();
       const isAcademicEmail = domains[university]?.some((domain) => emailDomain === domain || emailDomain.endsWith(`.${domain}`));
       if (!isAcademicEmail) {
-        showToast("Please use an academic email for the selected university.");
+        showToast("Χρησιμοποιήστε ακαδημαϊκό email για το επιλεγμένο πανεπιστήμιο.");
         document.getElementById("student-email").focus();
         return;
       }
@@ -1044,23 +1108,24 @@
       showOverlay("rules");
     }
 
-    function redeemReward(label) {
+    function redeemReward(rewardId) {
       if (starsBalance < 50) {
-        showToast("You need 50 ★ to redeem a reward.");
+        showToast("Χρειάζεστε 50 ★ για εξαργύρωση.");
         return;
       }
-      if (label === "€2 ride discount" && pendingRideDiscount > 0) {
-        showToast("A €2 ride discount is already pending.");
+      if (rewardId === "ride-discount" && pendingRideDiscount > 0) {
+        showToast("Μια έκπτωση διαδρομής €2 είναι ήδη σε ισχύ.");
         return;
       }
       starsBalance -= 50;
-      if (label === "€2 ride discount") {
+      if (rewardId === "ride-discount") {
         pendingRideDiscount = 2;
         try { localStorage.setItem("uniloop_pending_ride_discount", "2"); } catch (error) {}
       }
+      const label = rewardId === "ride-discount" ? "Έκπτωση διαδρομής €2" : "Προτεραιότητα αναμονής 5 λεπτών";
       persistState();
       renderRewardBalance();
-      showToast(`${label} redeemed for 50 ★.`);
+      showToast(`${label} εξαργυρώθηκε με 50 ★.`);
     }
 
     function resetDemoData() {
@@ -1068,6 +1133,7 @@
       window.clearInterval(tripInterval);
       reservationInterval = null;
       tripInterval = null;
+      clearActiveRide();
       closeSheet();
       resetReturnFlow();
       hideOverlays();
@@ -1086,7 +1152,7 @@
       document.getElementById("university-select").value = selectedUniversity;
       document.getElementById("student-email").value = "";
       document.getElementById("profile-trips").textContent = "0";
-      document.getElementById("profile-distance").textContent = "0 km";
+      document.getElementById("profile-distance").textContent = "0 χλμ.";
       document.getElementById("welcome-rules").classList.remove("open");
       document.getElementById("coach-mark").classList.add("hidden");
       document.getElementById("tour-highlight").classList.add("hidden");
@@ -1099,7 +1165,7 @@
       showWelcome();
       setWelcomeStage(0);
       window.history.replaceState({ uniloopPage: "welcome" }, "", "#welcome");
-      showToast("Demo data reset.");
+      showToast("Τα δεδομένα επίδειξης επανήλθαν.");
     }
 
     function showWelcome() {
@@ -1107,6 +1173,84 @@
       welcome.removeAttribute("hidden");
       welcome.classList.remove("hidden");
       document.body.classList.add("welcome-active");
+    }
+
+    function restoreActiveRide() {
+      if (!loggedIn) return;
+      let saved;
+      try {
+        saved = JSON.parse(localStorage.getItem("uniloop_active_ride") || "null");
+      } catch (error) {
+        clearActiveRide();
+        return;
+      }
+      if (!saved || typeof saved !== "object" || !vehicles.some((vehicle) => vehicle.id === saved.vehicleId)) {
+        clearActiveRide();
+        return;
+      }
+      const vehicle = vehicles.find((item) => item.id === saved.vehicleId);
+      if (!vehicle) {
+        clearActiveRide();
+        return;
+      }
+      activeVehicle = vehicle;
+      if (saved.phase === "reservation") {
+        const endAt = Number(saved.reservationEndAt);
+        if (!Number.isFinite(endAt) || endAt <= 0) {
+          clearActiveRide();
+          return;
+        }
+        reservationSeconds = Math.max(0, Math.ceil((endAt - Date.now()) / 1000));
+        if (reservationSeconds <= 0) {
+          clearActiveRide();
+          showToast(t("reservationExpired"));
+          return;
+        }
+        reservationEndAt = endAt;
+        tripStartedAt = 0;
+        document.getElementById("agree-parking-rules").checked = false;
+        document.getElementById("start-trip").disabled = true;
+        document.getElementById("res-timer").textContent = formatTime(reservationSeconds);
+        document.getElementById("reservation-car").textContent = `${vehicle.name} · ${vehicle.place.el}`;
+        restoredActiveRide = true;
+        showOverlay("reservation");
+        window.clearInterval(reservationInterval);
+        reservationInterval = window.setInterval(() => {
+          reservationSeconds = Math.max(0, Math.ceil((reservationEndAt - Date.now()) / 1000));
+          document.getElementById("res-timer").textContent = formatTime(reservationSeconds);
+          if (reservationSeconds <= 0) cancelReservation(true);
+        }, 1000);
+      } else if (saved.phase === "trip") {
+        const startedAt = Number(saved.tripStartedAt);
+        if (!Number.isFinite(startedAt) || startedAt <= 0) {
+          clearActiveRide();
+          return;
+        }
+        tripStartedAt = startedAt;
+        reservationEndAt = 0;
+        temporaryParkingUsedMs = Number.isFinite(Number(saved.temporaryParkingUsedMs))
+          ? Math.min(temporaryParkingLimitMs, Math.max(0, Number(saved.temporaryParkingUsedMs))) : 0;
+        temporaryParkingStartedAt = saved.isTemporaryParking ? Number(saved.temporaryParkingStartedAt) : 0;
+        isTemporaryParking = saved.isTemporaryParking === true && Number.isFinite(temporaryParkingStartedAt) && temporaryParkingStartedAt > 0;
+        if (!isTemporaryParking) temporaryParkingStartedAt = 0;
+        returnRewardCredited = saved.returnRewardCredited === true;
+        activeRideReturning = false;
+        tripCompleted = false;
+        resetReturnFlow();
+        returnRewardCredited = saved.returnRewardCredited === true;
+        document.getElementById("trip-car-name").textContent = activeVehicle.name;
+        document.getElementById("trip-rate").textContent = formatCurrency(activeVehicle.price);
+        document.getElementById("trip-status").innerHTML = `<i></i>${t("tripStatus")}`;
+        document.getElementById("temporary-parking").disabled = false;
+        restoredActiveRide = true;
+        showOverlay("trip");
+        updateTripUI();
+        window.clearInterval(tripInterval);
+        tripInterval = window.setInterval(updateTripUI, 1000);
+        persistActiveRide();
+      } else {
+        clearActiveRide();
+      }
     }
 
     function openProfile() {
@@ -1257,8 +1401,8 @@
       });
       renderVehicles();
     });
-    document.getElementById("redeem-discount").addEventListener("click", () => redeemReward("€2 ride discount"));
-    document.getElementById("redeem-priority").addEventListener("click", () => redeemReward("5-minute waitlist priority"));
+    document.getElementById("redeem-discount").addEventListener("click", () => redeemReward("ride-discount"));
+    document.getElementById("redeem-priority").addEventListener("click", () => redeemReward("waitlist-priority"));
     document.getElementById("reset-demo").addEventListener("click", resetDemoData);
     document.getElementById("welcome-rules-open").addEventListener("click", () => document.getElementById("welcome-rules").classList.add("open"));
     document.getElementById("welcome-rules-close").addEventListener("click", () => document.getElementById("welcome-rules").classList.remove("open"));
@@ -1318,6 +1462,7 @@
     renderHistory();
     updateStudentProfile();
     updateMapZoom();
+    restoreActiveRide();
     window.setTimeout(() => maybeStartTour(loggedIn ? "home" : "welcome"), 500);
     renderVehicles();
 
@@ -1349,7 +1494,7 @@
         modelStatus = "error";
         modelScores = {};
         document.getElementById("model-status").classList.remove("loaded");
-        document.getElementById("model-status").textContent = `Model error: ${error.message}. Recommendations unavailable; normal price sorting is active.`;
+        document.getElementById("model-status").textContent = `Σφάλμα μοντέλου: ${error.message}. Οι συστάσεις δεν είναι διαθέσιμες· ενεργή είναι η κανονική ταξινόμηση τιμών.`;
         console.error("UniLoop model failed to load", error);
         renderVehicles();
       });
