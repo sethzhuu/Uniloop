@@ -100,13 +100,13 @@
     .available { display: flex; padding-top: 17px; align-items: center; gap: 6px; color: var(--muted); font-size: 10px; white-space: nowrap; }
     .available i { width: 7px; height: 7px; border-radius: 50%; background: #8cb454; }
     .vehicle-list { overflow: auto; padding: 6px 15px 20px; }
-    .vehicle-card { display: grid; width: 100%; grid-template-columns: 63px 1fr auto; gap: 11px; padding: 15px 5px; align-items: center; border: 0; border-bottom: 1px solid #eff0ea; background: transparent; text-align: left; cursor: pointer; transition: background .18s; }
+    .vehicle-card { display: grid; width: 100%; grid-template-columns: 63px minmax(0, 1fr) auto; gap: 11px; padding: 15px 5px; align-items: center; border: 0; border-bottom: 1px solid #eff0ea; background: transparent; text-align: left; cursor: pointer; transition: background .18s; }
     .vehicle-card:hover { background: #fafbf7; }
     .car-thumb { display: grid; width: 63px; height: 53px; place-items: center; overflow: hidden; border-radius: 5px; background: #eef1e6; color: #49624d; }
     .car-thumb svg { width: 45px; height: 32px; }
     .car-info { display: grid; gap: 5px; min-width: 0; }
     .car-info strong { overflow: hidden; font-size: 12px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
-    .car-info span { color: var(--muted); font-size: 9px; white-space: nowrap; }
+    .car-info span { color: var(--muted); font-size: 9px; white-space: normal; overflow-wrap: anywhere; }
     .car-info span b { color: #547946; font-weight: 600; }
     .car-price { align-self: start; padding-top: 3px; font-family: var(--mono); font-size: 12px; white-space: nowrap; }
     .car-price small { color: var(--muted); font-family: var(--sans); font-size: 9px; }
@@ -562,6 +562,12 @@
       .map { min-height: max(500px, calc(100dvh - 300px)); }
       .vehicle-sheet { right: auto; }
     }
+    @media (min-width: 761px) {
+      .workspace { align-items: start; }
+      #map-view { position: sticky; top: 76px; height: calc(100dvh - 76px); min-height: 560px; align-self: start; }
+      .side-panel { height: calc(100dvh - 76px); position: sticky; top: 76px; }
+      .vehicle-list { flex: 1 1 auto; min-height: 0; }
+    }
     @media (max-width: 760px) {
       .topbar { min-height: 60px; padding-inline: 15px; }
       .workspace { min-height: 0; }
@@ -858,8 +864,10 @@
     .locked-heading { padding-top: 8px; border-top: 1px solid var(--line); }
     .vehicle-card.top-match { border-color: #b7cdbd; background: #f8fbf5; }
     .vehicle-card.locked-card { opacity: .72; }
-    .match-row { display: flex !important; align-items: center; gap: 5px; white-space: normal !important; }
-    .recommendation-badge, .motivation-badge { padding: 3px 6px; border-radius: 99px; background: var(--green); color: #fff; font-size: 8px; }
+    .match-row { display: flex !important; flex-direction: column; align-items: flex-start; gap: 3px; white-space: normal !important; }
+    .match-row .recommendation-badge { flex: 0 0 auto; flex-shrink: 0; white-space: nowrap; }
+    .car-info span .recommendation-badge,
+    .car-info span .motivation-badge { padding: 3px 6px; border-radius: 99px; background: var(--green); color: #fff; font-size: 8px; }
     .match-score { color: var(--green); font-size: 9px; }
     .vehicle-attributes { display: flex; align-items: center; gap: 5px; }
     .color-dot { width: 8px; height: 8px; flex: 0 0 auto; border: 1px solid #bcc2b8; border-radius: 50%; background: var(--color-dot); }
@@ -867,6 +875,9 @@
     .reason-tag { padding: 2px 5px; border-radius: 99px; background: #edf4e9; color: var(--green); font-size: 8px; }
     .unlock-requirement { color: #8a6742 !important; font-size: 9px !important; white-space: normal !important; }
     .motivation-badge { align-self: flex-start; background: #fff1d9; color: #80501f; }
+    #model-status { margin: 2px 0 0; color: var(--muted); font-size: 8px; line-height: 1.3; }
+    #model-status.loaded { display: none; }
+    .recommendation-sort-status { grid-column: 1 / -1; margin: 0; padding: 0 18px 2px; color: var(--muted); font-size: 8px; }
     .return-reminder {
       margin: 0 0 14px;
       padding: 11px 12px;

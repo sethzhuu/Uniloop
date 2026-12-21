@@ -211,8 +211,6 @@
                 <button class="preference-chip" type="button" data-preference="color" data-value="Red">Red</button>
                 <button class="preference-chip" type="button" data-preference="color" data-value="Blue">Blue</button>
                 <button class="preference-chip" type="button" data-preference="color" data-value="Green">Green</button>
-                <button class="preference-chip" type="button" data-preference="color" data-value="Yellow">Yellow</button>
-                <button class="preference-chip" type="button" data-preference="color" data-value="Orange">Orange</button>
               </div>
             </div>
             <div class="preference-group" data-preference-group="size">
@@ -221,7 +219,7 @@
                 <button class="preference-chip active" type="button" data-preference="size" data-value="">Any</button>
                 <button class="preference-chip" type="button" data-preference="size" data-value="Compact">Compact</button>
                 <button class="preference-chip" type="button" data-preference="size" data-value="Medium">Medium</button>
-                <button class="preference-chip" type="button" data-preference="size" data-value="Large">Large</button>
+                <button class="preference-chip" type="button" data-preference="size" data-value="Large/SUV">Large/SUV</button>
               </div>
             </div>
             <div class="preference-group" data-preference-group="seats">
@@ -230,7 +228,8 @@
                 <button class="preference-chip active" type="button" data-preference="seats" data-value="">Any</button>
                 <button class="preference-chip" type="button" data-preference="seats" data-value="2">2</button>
                 <button class="preference-chip" type="button" data-preference="seats" data-value="4">4</button>
-                <button class="preference-chip" type="button" data-preference="seats" data-value="5+">5+</button>
+                <button class="preference-chip" type="button" data-preference="seats" data-value="5">5</button>
+                <button class="preference-chip" type="button" data-preference="seats" data-value="7">7</button>
               </div>
             </div>
             <div class="preference-group" data-preference-group="drive">
@@ -242,13 +241,28 @@
                 <button class="preference-chip" type="button" data-preference="drive" data-value="Electric">Electric</button>
               </div>
             </div>
+            <div class="preference-group" data-preference-group="trip">
+              <strong>Trip purpose</strong>
+              <div class="preference-chips">
+                <button class="preference-chip active" type="button" data-preference="trip" data-value="Campus commute">Campus commute</button>
+                <button class="preference-chip" type="button" data-preference="trip" data-value="Group outing">Group outing</button>
+                <button class="preference-chip" type="button" data-preference="trip" data-value="Errands/Shopping">Errands/Shopping</button>
+                <button class="preference-chip" type="button" data-preference="trip" data-value="Weekend trip">Weekend trip</button>
+              </div>
+            </div>
+            <div class="preference-group" data-preference-group="budget">
+              <strong>Hourly budget: <span id="budget-value">20</span> EUR</strong>
+              <input id="budget-slider" type="range" min="8" max="48" step="1" value="20">
+            </div>
             <div class="preference-actions"><button id="clear-preferences" type="button">Clear Preferences</button></div>
+              <p id="model-status">Loading UniLoop model...</p>
             <p class="closest-note" id="closest-note" hidden>Closest matches based on your preferences.</p>
           </div>
         </details>
         <div class="vehicle-sorting" role="group" aria-label="Sort nearby cars">
           <button class="sort-button active" id="sort-price" type="button">Sort by Price (Low → High)</button>
           <button class="sort-button" id="sort-battery" type="button">Sort by Battery (High → Low)</button>
+          <p class="recommendation-sort-status" id="recommendation-sort-status" hidden>Sorted by predicted booking chance</p>
         </div>
         <div class="vehicle-list" id="vehicle-list"></div>
         <footer class="side-foot"><span data-i18n="pricingLabel">Demo pricing</span><strong data-i18n="pricingDisclosure">Illustrative rates · no live billing</strong></footer>
@@ -316,7 +330,7 @@
       <svg viewBox="0 0 240 120" fill="none"><path d="M30 78c3-10 11-16 21-19l22-7 18-21c4-5 9-7 17-7h50c8 0 14 4 19 11l15 22 17 7c7 3 11 8 13 16v13H29l1-15Z" fill="#dce7d4" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="m82 50 16-19c2-3 6-4 10-4h21v23H82Zm53-23h22c5 0 10 3 13 8l11 15h-46V27Z" fill="#f7f8f2" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M31 70h40m112 0h22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="67" cy="88" r="12" fill="#314438" stroke="#fff" stroke-width="3"/><circle cx="187" cy="88" r="12" fill="#314438" stroke="#fff" stroke-width="3"/><path d="M96 68h21m-10-10v20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M100 58h13" stroke="#a4be5c" stroke-width="3" stroke-linecap="round"/></svg>
     </div>
     <div class="sheet-title-row"><div><h2 id="sheet-title">Volkswagen e-up!</h2><p id="sheet-subtitle">Ηλεκτρικό · αυτόματο · 4 θέσεις</p></div></div>
-    <div class="vehicle-metrics"><div class="vehicle-metric"><span class="metric-label" data-i18n="batteryLabel">Μπαταρία</span><strong id="sheet-battery">85%</strong><span class="metric-progress"><i id="sheet-battery-progress" style="width:85%"></i></span></div><div class="vehicle-metric price-metric"><span class="metric-label" data-i18n="pricingLabel">Demo pricing</span><strong class="sheet-price"><span id="sheet-price">0,19&nbsp;€</span><small> / <span data-i18n="minute">λεπτό</span></small></strong></div></div>
+    <div class="vehicle-metrics"><div class="vehicle-metric"><span class="metric-label" id="sheet-fuel-label" data-i18n="batteryLabel">Μπαταρία</span><strong id="sheet-battery">85%</strong><span class="metric-progress"><i id="sheet-battery-progress" style="width:85%"></i></span></div><div class="vehicle-metric price-metric"><span class="metric-label" data-i18n="pricingLabel">Demo pricing</span><strong class="sheet-price"><span id="sheet-price">0,19&nbsp;€</span><small> / <span data-i18n="minute">λεπτό</span></small></strong></div></div>
     <div class="specs"><div class="spec"><strong id="sheet-distance">300 μ.</strong><span data-i18n="walkDistance">Απόσταση με τα πόδια</span></div><div class="spec"><strong id="sheet-range">92 χλμ.</strong><span data-i18n="rangeLabel">Εκτιμώμενη αυτονομία</span></div></div>
     <p class="sheet-notice" data-i18n="reservationNotice">Reserve for up to 10 minutes. Your demo trip starts when you unlock the car.</p>
     <button class="primary-button" id="reserve-button" type="button"><span data-i18n="reserveVehicle">Reserve car</span><span aria-hidden="true">→</span></button>
@@ -412,6 +426,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="recommender.js" defer></script>
   <script src="script.js" defer></script>
 </body>
 </html>
