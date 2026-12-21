@@ -49,8 +49,7 @@ The separate test-user results were:
 
 ## App connection
 
-`script.js` loads `model/uniloop_knn.json` in the browser, and `recommender.js` calculates the app's recommendations. The Find My Best Match inputs include trip purpose
-and hourly budget.
+`script.js` loads `model/uniloop_knn.json` in the browser, and `recommender.js` calculates the app's recommendations. The recommendation panel, called "Βρες το ιδανικό όχημα" (Find My Best Match) in the app, includes trip purpose and hourly budget.
 
 ## Demo behavior and core rules
 
@@ -69,7 +68,7 @@ and hourly budget.
 - Added automatic +10-star credit for an eligible return, a reward explainer, and working 50-star redemption for a €2 ride discount or five-minute waitlist priority.
 - Added university student demo/sign-in onboarding, Athens university selection, working map zoom, vehicle filters, and price/battery sorting.
 - Persisted student demo state, rewards, ride history, and tour preferences.
-- Split the app into `index.html`, `styles.css`, and `script.js` for direct local and GitHub Pages use.
+- Split the app into `index.html`, `styles.css`, and `script.js` for easier maintenance.
 
 ## Issues fixed in this version
 
@@ -84,6 +83,7 @@ and hourly budget.
 - Improved mobile layout.
 - Translated the remaining English interface text into Greek.
 - Active reservations and rides are now restored after a page refresh.
+- Search now works in Greek and English, with or without accents.
 
 ## Known issues
 

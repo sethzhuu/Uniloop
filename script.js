@@ -114,13 +114,13 @@
         targets: [
           { selector: "#dashboard-stats", copy: "Δείτε εδώ το υπόλοιπο των αστέρων, την κατάσταση φοιτητικής συμμετοχής και τις διαθέσιμες προωθήσεις." },
           { selector: "#map-view", copy: "Πατήστε οποιοδήποτε κοντινό αυτοκίνητο στον χάρτη ή στη λίστα για να δείτε λεπτομέρειες και να το κρατήσετε για 10 λεπτά." },
-          { selector: "#nearby-panel", copy: "Η λίστα δείχνει μοντέλο, απόσταση και τιμή ανά λεπτό. Μπορείτε επίσης να ανοίξετε το «Find My Best Match» και να επιλέξετε προτιμήσεις για εξατομικευμένες συστάσεις. Επιλέξτε ένα για συνέχεια." }
+          { selector: "#nearby-panel", copy: "Η λίστα δείχνει μοντέλο, απόσταση και τιμή ανά λεπτό. Μπορείτε επίσης να ανοίξετε το «Βρες το ιδανικό όχημα» και να επιλέξετε προτιμήσεις για εξατομικευμένες συστάσεις. Επιλέξτε ένα για συνέχεια." }
         ]
       },
       {
         id: "vehicle",
         targets: [
-          { selector: "#reserve-button", copy: "Όταν φτάσετε στο αυτοκίνητο, πατήστε εδώ για εικονικό ξεκλείδωμα, έλεγχο του οχήματος και έναρξη της διαδρομή σας." }
+          { selector: "#reserve-button", copy: "Όταν φτάσετε στο αυτοκίνητο, πατήστε εδώ για εικονικό ξεκλείδωμα, έλεγχο του οχήματος και έναρξη της διαδρομής σας." }
         ]
       },
       {
@@ -380,6 +380,10 @@
       return displayLabels[value] || value;
     }
 
+    function normalizeSearchText(value) {
+      return String(value).toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
+    }
+
     function formatCurrency(amount) {
       return currencyFormatters[language].format(amount);
     }
@@ -431,8 +435,20 @@
         const matchesFilter = activeFilter === "all"
           || (activeFilter === "electric" && vehicle.electric)
           || (activeFilter === "city" && vehicle.city);
-        const searchable = `${vehicle.name} ${vehicle.type.el} ${vehicle.place.el}`.toLowerCase();
-        return matchesFilter && searchable.includes(searchQuery.toLowerCase());
+        const searchableText = [
+          vehicle.name,
+          vehicle.place.en,
+          vehicle.place.el,
+          vehicle.color,
+          displayLabel(vehicle.color),
+          vehicle.size,
+          displayLabel(vehicle.size),
+          vehicle.transmission,
+          displayLabel(vehicle.transmission),
+          vehicle.fuelType,
+          displayLabel(vehicle.fuelType)
+        ].join(" ");
+        return matchesFilter && normalizeSearchText(searchableText).includes(normalizeSearchText(searchQuery));
       });
       if (hasPreferences() && knnModel && !manualSortActive) {
         return filtered.sort((first, second) => {
@@ -631,7 +647,7 @@
       }
       activeVehicle = vehicle;
       document.getElementById("sheet-title").textContent = vehicle.name;
-      document.getElementById("sheet-subtitle").textContent = vehicle.type.el;
+      document.getElementById("sheet-subtitle").textContent = `${displayLabel(vehicle.fuelType)} · ${displayLabel(vehicle.transmission)} · ${vehicle.seats} θέσεις`;
       document.getElementById("sheet-price").textContent = formatCurrency(vehicle.price);
       document.getElementById("sheet-battery").textContent = `${vehicle.battery}%`;
       document.getElementById("sheet-battery-progress").style.width = `${vehicle.battery}%`;
@@ -998,7 +1014,7 @@
       document.getElementById("summary-reward").textContent = starsEarned ? "Προτεινόμενο σημείο επιστροφής" : t("receiptNoReward");
       document.getElementById("stars-receipt").hidden = !starsEarned;
       document.getElementById("discount-receipt").hidden = discountApplied <= 0;
-      if (discountApplied > 0) document.getElementById("discount-receipt").textContent = `Εφαρμόστηκε έκπτωση διαδρομής €${discountApplied.toFixed(2)}!`;
+      if (discountApplied > 0) document.getElementById("discount-receipt").textContent = `Εφαρμόστηκε έκπτωση διαδρομής ${formatCurrency(discountApplied).replace(/\u00a0/g, " ")}!`;
       document.getElementById("profile-trips").textContent = totalTrips;
       document.getElementById("profile-distance").textContent = `${formatNumber(totalDistance, 1)} χλμ.`;
       const date = new Intl.DateTimeFormat("el-GR", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }).format(new Date());
