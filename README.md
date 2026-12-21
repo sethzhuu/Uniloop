@@ -49,8 +49,7 @@ The separate test-user results were:
 
 ## App connection
 
-`recommender.js` loads `model/uniloop_knn.json` in the browser and calculates
-the app's recommendations. The Find My Best Match inputs include trip purpose
+`script.js` loads `model/uniloop_knn.json` in the browser, and `recommender.js` calculates the app's recommendations. The Find My Best Match inputs include trip purpose
 and hourly budget.
 
 ## Demo behavior and core rules
