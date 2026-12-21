@@ -473,6 +473,9 @@
 
       const unlocked = visibleVehicles.filter((vehicle) => vehicle.unlockStars <= starsBalance);
       const locked = visibleVehicles.filter((vehicle) => vehicle.unlockStars > starsBalance);
+      const lockedJumpButton = document.getElementById("locked-jump-button");
+      lockedJumpButton.hidden = locked.length === 0;
+      lockedJumpButton.textContent = `🔒 ${locked.length} locked cars`;
       if (unlocked.length) {
         const heading = document.createElement("h3");
         heading.className = "vehicle-section-heading";
@@ -507,7 +510,8 @@
       });
       if (locked.length) {
         const heading = document.createElement("h3");
-        heading.className = "vehicle-section-heading locked-heading";
+        heading.id = "locked-section";
+        heading.className = "vehicle-section-heading locked-heading locked-section-heading";
         heading.textContent = "Locked · earn more stars";
         vehicleList.append(heading);
       }
@@ -526,6 +530,10 @@
       });
       document.getElementById("dashboard-car-count").textContent = availableVehicles.length;
     }
+
+    document.getElementById("locked-jump-button").addEventListener("click", () => {
+      document.getElementById("locked-section")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
 
     function vehicleColor(color) {
       const colors = { White: "#ffffff", Black: "#252525", Silver: "#aeb4b7", Red: "#c94b4b", Blue: "#4e78a8", Green: "#6f995f", Yellow: "#dec64b", Orange: "#d98745" };

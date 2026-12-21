@@ -878,6 +878,8 @@
     #model-status { margin: 2px 0 0; color: var(--muted); font-size: 8px; line-height: 1.3; }
     #model-status.loaded { display: none; }
     .recommendation-sort-status { grid-column: 1 / -1; margin: 0; padding: 0 18px 2px; color: var(--muted); font-size: 8px; }
+    .locked-jump-button { margin: 5px 18px 0; padding: 5px 8px; align-self: flex-start; border: 1px solid var(--line); border-radius: 99px; background: #fff; color: #687365; font-size: 9px; cursor: pointer; }
+    .locked-section-heading { scroll-margin-top: 8px; }
     .return-reminder {
       margin: 0 0 14px;
       padding: 11px 12px;
