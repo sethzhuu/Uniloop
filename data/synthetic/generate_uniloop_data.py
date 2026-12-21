@@ -1,11 +1,13 @@
 import csv
 import math
 import random
+import statistics
+from collections import Counter
 from pathlib import Path
 
 
 SEED = 2026
-NUM_USERS = 1500
+NUM_USERS = 2000
 NUM_ROWS = 10000
 
 COLORS = ["White", "Black", "Silver", "Red", "Blue", "Green"]
@@ -34,7 +36,7 @@ FLEET = [
     ("UL018", "Toyota Corolla Cross", "Green", "Large/SUV", 5, "Automatic", "Hybrid", 19, 0),
     ("UL019", "Skoda Kodiaq", "Black", "Large/SUV", 7, "Automatic", "Petrol", 24, 0),
     ("UL020", "Peugeot 5008", "Blue", "Large/SUV", 7, "Automatic", "Hybrid", 22, 0),
-    ("UL021", "Renault Zoe", "Green", "Compact", 4, "Automatic", "Electric", 14, 20),
+    ("UL021", "Renault Zoe", "Green", "Compact", 4, "Automatic", "Electric", 14, 0),
     ("UL022", "MG4 Electric", "Red", "Medium", 5, "Automatic", "Electric", 18, 20),
     ("UL023", "Volkswagen Golf", "White", "Medium", 5, "Automatic", "Hybrid", 17, 20),
     ("UL024", "BMW 1 Series", "Black", "Medium", 5, "Automatic", "Petrol", 20, 20),
@@ -63,14 +65,24 @@ LOCATIONS = [
     "Zografou", "Kallithea", "Piraeus", "Gazi",
 ]
 
-GREEK_NAMES = [
-    "Nikos Papadopoulos", "Elena Georgiou", "Giorgos Dimitriou", "Maria Nikolaou",
-    "Kostas Andreou", "Anna Karagianni", "Panagiotis Ioannou", "Eleni Konstantinou",
-    "Dimitris Papagiannis", "Sofia Alexandrou", "Thanos Markou", "Katerina Pappa",
+GREEK_FIRST_NAMES = [
+    "Nikos", "Elena", "Giorgos", "Maria", "Kostas", "Anna", "Panagiotis",
+    "Eleni", "Dimitris", "Sofia", "Thanos", "Katerina", "Ioanna", "Alexandros",
+    "Christina", "Stavros", "Vasilis", "Georgia", "Andreas", "Evangelia",
 ]
-INTERNATIONAL_NAMES = [
-    "Sofia Rossi", "Lucas Martin", "Maya Cohen", "Ahmed Hassan", "Emma Johnson",
-    "Mateo Garcia", "Olivia Brown", "Nadia Petrova", "Daniel Kim", "Lea Muller",
+GREEK_LAST_NAMES = [
+    "Papadopoulos", "Georgiou", "Dimitriou", "Nikolaou", "Andreou",
+    "Karagianni", "Ioannou", "Konstantinou", "Papagiannis", "Alexandrou",
+    "Markou", "Pappa", "Vasileiou", "Antoniou", "Makris", "Ralli",
+]
+INTERNATIONAL_FIRST_NAMES = [
+    "Sofia", "Lucas", "Maya", "Ahmed", "Emma", "Mateo", "Olivia", "Nadia",
+    "Daniel", "Lea", "Noah", "Camila", "Hugo", "Aya", "Liam", "Ines",
+]
+INTERNATIONAL_LAST_NAMES = [
+    "Rossi", "Martin", "Cohen", "Hassan", "Johnson", "Garcia", "Brown",
+    "Petrova", "Kim", "Muller", "Schneider", "Silva", "Ivanova", "Nguyen",
+    "Dubois", "Baker",
 ]
 
 PURPOSES = ["Campus commute", "Group outing", "Errands/Shopping", "Weekend trip"]
@@ -105,7 +117,7 @@ def make_fleet_row(vehicle):
 def write_fleet(path):
     with path.open("w", newline="", encoding="utf-8") as handle:
         fieldnames = ["vehicle_id", "model", "color", "size", "seats", "transmission", "fuel_type", "hourly_price_eur", "stars_required"]
-        writer = csv.DictWriter(handle, fieldnames=fieldnames)
+        writer = csv.DictWriter(handle, fieldnames=fieldnames, lineterminator="\n")
         writer.writeheader()
         writer.writerows(make_fleet_row(vehicle) for vehicle in FLEET)
 
@@ -116,7 +128,10 @@ def make_users(rng):
         age = choose(rng, list(range(18, 29)), [12, 13, 14, 15, 14, 12, 11, 9, 8, 7, 5])
         if rng.random() < 0.05:
             age = rng.randint(29, 32)
-        stars = min(120, int(rng.betavariate(2.2, 2.0) * 121))
+        if rng.random() < 0.17:
+            stars = 0
+        else:
+            stars = min(120, int(rng.betavariate(2.2, 2.0) * 121))
         purpose = choose(rng, PURPOSES, [36, 19, 27, 18])
         preferred_seats = choose(rng, [*SEATS, "Any"], [10, 16, 48, 14, 12])
         if purpose == "Group outing":
@@ -126,9 +141,14 @@ def make_users(rng):
         preferred_size = choose(rng, [*SIZES, "Any"], [34, 28, 13, 25])
         preferred_drive = choose(rng, ["Automatic", "Manual", "Electric", "Any"], [47, 21, 17, 15])
 
-        budget = round(rng.gauss(18, 7), 2)
-        budget = round(min(38, max(8, budget)), 2)
-        name = choose(rng, GREEK_NAMES + INTERNATIONAL_NAMES)
+        budget = rng.gauss(18 + stars / 120 * 8, 7)
+        if stars >= 70:
+            budget += rng.uniform(2, 7)
+        budget = round(min(48, max(8, budget)), 2)
+        if rng.random() < 0.6:
+            name = f"{choose(rng, GREEK_FIRST_NAMES)} {choose(rng, GREEK_LAST_NAMES)}"
+        else:
+            name = f"{choose(rng, INTERNATIONAL_FIRST_NAMES)} {choose(rng, INTERNATIONAL_LAST_NAMES)}"
         users.append({
             "username": f"student{index + 1:04d}",
             "age": age,
@@ -208,12 +228,37 @@ def softmax_sample(rng, weights):
 
 def generate_interactions(rng, users, fleet):
     rows = []
+    seen_pairs = set()
     for _ in range(NUM_ROWS):
-        user = rng.choice(users)
-        unlocked = [vehicle for vehicle in fleet if vehicle["stars_required"] <= user["stars_collected"]]
-        # Mildly favor unlocked cars that match the user, while still showing alternatives.
-        weights = [preference_utility(user, vehicle) + rng.uniform(-0.35, 0.35) for vehicle in unlocked]
-        vehicle = unlocked[softmax_sample(rng, weights)]
+        user = None
+        unlocked_unseen = None
+        # 2,000 users and 40 vehicles provide ample room for 10,000 unique pairs.
+        # Bound retries so sampling cannot loop indefinitely near capacity.
+        for _attempt in range(5000):
+            candidate_user = rng.choice(users)
+            candidates = [
+                vehicle for vehicle in fleet
+                if vehicle["stars_required"] <= candidate_user["stars_collected"]
+                and (candidate_user["username"], vehicle["vehicle_id"]) not in seen_pairs
+            ]
+            if candidates:
+                user = candidate_user
+                unlocked_unseen = candidates
+                break
+        if user is None:
+            raise RuntimeError("Unable to find an unseen unlocked user/vehicle pair")
+
+        if rng.random() < 0.25:
+            vehicle = rng.choice(unlocked_unseen)
+        else:
+            weights = [
+                preference_utility(user, vehicle)
+                + (2.0 if vehicle["stars_required"] >= 70 else 0.0)
+                + rng.uniform(-0.35, 0.35)
+                for vehicle in unlocked_unseen
+            ]
+            vehicle = unlocked_unseen[softmax_sample(rng, weights)]
+        seen_pairs.add((user["username"], vehicle["vehicle_id"]))
 
         utility = preference_utility(user, vehicle)
         utility += rng.uniform(-0.45, 0.45)
@@ -247,7 +292,7 @@ def write_interactions(path, rows):
         "stars_required", "booked",
     ]
     with path.open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=fieldnames)
+        writer = csv.DictWriter(handle, fieldnames=fieldnames, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 
@@ -270,6 +315,122 @@ def validate(fleet):
     assert all(vehicle["fuel_type"] != "Electric" or vehicle["transmission"] == "Automatic" for vehicle in fleet)
 
 
+def read_csv(path):
+    with path.open(newline="", encoding="utf-8") as handle:
+        return list(csv.DictReader(handle))
+
+
+def missing_count(rows):
+    return sum(
+        value is None or str(value).strip() == ""
+        for row in rows
+        for value in row.values()
+    )
+
+
+def attribute_match(attribute, user_value, vehicle):
+    if attribute == "budget":
+        return float(vehicle["hourly_price_eur"]) <= float(user_value)
+    if attribute == "seats":
+        if user_value == "Any":
+            return None
+        return int(user_value) == int(vehicle["vehicle_seats"])
+    if attribute == "drive_type":
+        if user_value == "Any":
+            return None
+        if user_value == "Electric":
+            return vehicle["vehicle_fuel_type"] == "Electric"
+        return vehicle["vehicle_transmission"] == user_value
+    preferred_column = "preferred_" + attribute
+    vehicle_column = "vehicle_" + attribute
+    if user_value == "Any":
+        return None
+    return user_value == vehicle[vehicle_column]
+
+
+def match_mismatch_rate(rows, attribute):
+    counts = {"match": [0, 0], "mismatch": [0, 0]}
+    for row in rows:
+        if attribute == "budget":
+            preferred = row["hourly_budget_eur"]
+        else:
+            preferred = row["preferred_" + ("drive_type" if attribute == "drive_type" else attribute)]
+        matched = attribute_match(attribute, preferred, row)
+        if matched is None:
+            continue
+        bucket = "match" if matched else "mismatch"
+        counts[bucket][0] += 1
+        counts[bucket][1] += int(row["booked"])
+    return counts
+
+
+def print_verification(fleet_path, interactions_path, fleet, rows):
+    fleet_rows = read_csv(fleet_path)
+    interaction_rows = read_csv(interactions_path)
+    pair_counts = Counter((row["username"], row["vehicle_id"]) for row in interaction_rows)
+    exact_counts = Counter(tuple(row.items()) for row in interaction_rows)
+    conflicting_pairs = sum(
+        len({row["booked"] for row in interaction_rows if (row["username"], row["vehicle_id"]) == pair}) > 1
+        for pair in pair_counts
+    )
+    zero_star_rows = sum(int(row["stars_collected"]) == 0 for row in interaction_rows)
+    star_violations = sum(
+        int(row["stars_collected"]) < int(row["stars_required"])
+        for row in interaction_rows
+    )
+    electric_fleet_bad = sum(
+        row["fuel_type"] == "Electric" and row["transmission"] != "Automatic"
+        for row in fleet_rows
+    )
+    electric_interaction_bad = sum(
+        row["vehicle_fuel_type"] == "Electric" and row["vehicle_transmission"] != "Automatic"
+        for row in interaction_rows
+    )
+    show_counts = Counter(row["vehicle_id"] for row in interaction_rows)
+    booked_counts = Counter(
+        row["vehicle_id"] for row in interaction_rows if int(row["booked"]) == 1
+    )
+    show_values = list(show_counts.values())
+    booked_total = sum(int(row["booked"]) for row in interaction_rows)
+
+    print("\nPost-generation verification summary")
+    print(f"Fleet row count: {len(fleet_rows)} (expected 40)")
+    print(f"Interaction row count: {len(interaction_rows)} (expected 10000)")
+    print(f"Missing values: fleet={missing_count(fleet_rows)}, interactions={missing_count(interaction_rows)}")
+    print(
+        f"Unique (username, vehicle_id) pairs: {len(pair_counts)} "
+        f"(duplicate pairs={len(interaction_rows) - len(pair_counts)}, "
+        f"exact duplicate rows={sum(count - 1 for count in exact_counts.values())}, "
+        f"conflicting label pairs={conflicting_pairs})"
+    )
+    print(
+        f"Rows with stars_collected == 0: {zero_star_rows} "
+        f"({zero_star_rows / len(interaction_rows):.2%})"
+    )
+    print(f"Star unlock violations: {star_violations}")
+    print(
+        f"Electric transmission violations: fleet={electric_fleet_bad}, "
+        f"interactions={electric_interaction_bad}"
+    )
+    print(f"Overall booked: {booked_total} / {len(interaction_rows)} ({booked_total / len(interaction_rows):.2%})")
+    print(
+        f"Per-vehicle show counts: min={min(show_values)}, max={max(show_values)}, "
+        f"median={statistics.median(show_values):g}"
+    )
+    zero_booking_vehicles = [vehicle_id for vehicle_id in show_counts if booked_counts[vehicle_id] == 0]
+    print(
+        f"Vehicles with zero bookings: {len(zero_booking_vehicles)} "
+        f"({'none' if not zero_booking_vehicles else ', '.join(sorted(zero_booking_vehicles))})"
+    )
+    print("Booked rate by match/mismatch:")
+    for attribute in ("color", "size", "seats", "drive_type", "budget"):
+        counts = match_mismatch_rate(interaction_rows, attribute)
+        for bucket in ("match", "mismatch"):
+            total, booked = counts[bucket]
+            rate = booked / total if total else 0
+            print(f"  {attribute}: {bucket}={booked}/{total} ({rate:.2%})")
+
+
 def main():
     rng = random.Random(SEED)
     output_dir = Path(__file__).resolve().parent
@@ -278,9 +439,12 @@ def main():
     users = make_users(rng)
     rows = generate_interactions(rng, users, fleet)
 
-    write_fleet(output_dir / "uniloop_fleet.csv")
-    write_interactions(output_dir / "uniloop_synthetic_interactions.csv", rows)
+    fleet_path = output_dir / "uniloop_fleet.csv"
+    interactions_path = output_dir / "uniloop_synthetic_interactions.csv"
+    write_fleet(fleet_path)
+    write_interactions(interactions_path, rows)
     print(f"Wrote {len(fleet)} fleet vehicles and {len(rows)} interactions.")
+    print_verification(fleet_path, interactions_path, fleet, rows)
 
 
 if __name__ == "__main__":

@@ -18,3 +18,14 @@ Vehicles are sampled only when `stars_required <= stars_collected`, and the
 showing process is weighted toward preferences and budget. The label process
 also uses those attributes plus mild randomness. Re-running the generator
 produces the same files.
+
+The generator creates 10,000 interactions with a unique
+`(username, vehicle_id)` pair in every row (no duplicate or conflicting
+pair labels). Approximately 17% of users are brand-new 0-star users, and
+0-star cars cover at least half of the fleet. This includes 0-star Electric
+coverage: `UL001`/Fiat 500e and `UL021`/Renault Zoe provide starter Electric
+options, and all Electric vehicles use Automatic transmission.
+
+For model training, treat `preferred_seats` as categorical: it contains
+numeric seat counts as well as `"Any"`, so it should not be passed as a
+continuous numeric feature without an appropriate encoding.
