@@ -115,13 +115,17 @@ baselines.
 
 **What it is:** Five-minute waitlist priority only deducts stars.
 
-**What we tried:** It remains a demo because the app has no real waitlist or
-server.
+**What we tried:** We fixed the other 50-star reward, so the €2 discount now lowers the fare of the next ride. Waitlist priority could not be fixed the same way, because it needs a server that shares one waitlist between all users, and this app runs only in the browser.
 
 ### 5. Several important services are simulated
 
 **What it is:** GPS, payment, photo review, car locks, and student verification
 are simulated.
 
-**What we tried:** The prototype keeps these flows visible but does not connect
-them to real services.
+**What we tried:** We built simulated versions instead: a restricted-zone switch, a photo preview and confirmation step, a demo lock, a demo receipt, and a check of the academic email domain. Real versions need a server and outside services, which this front-end app does not have.
+
+### 6. Some map cars are covered on small tablets
+
+**What it is:** On screens about 430 to 760 px wide, the cards at the top of the map cover some car markers. All cars are still available in the list.
+
+**What we tried:** On phones we show only 6 icon markers and moved them below the cards, which fixed the problem there. We have not adapted this layout for small tablets yet.
