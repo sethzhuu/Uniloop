@@ -3,7 +3,55 @@
 UniLoop is a responsive, front-end prototype for student car sharing around Athens universities. It uses plain HTML, CSS, and JavaScript; there is no build step or framework.
 
 ## Run the app
-Open URL:https://uniloop-ruddy.vercel.app
+Live URL: https://uniloop-ruddy.vercel.app
+
+The app can also run locally from a web server, for example Live Server in VS
+Code. The app needs a web server because it loads `model/uniloop_knn.json` with
+`fetch`; opening `index.html` directly will not load the model.
+
+## Synthetic data
+
+- The fleet has 40 cars.
+- The synthetic interaction table has 10,000 interactions.
+- 1,984 students have interactions.
+- The booked rate is 40.5%.
+- The dataset is reproducible with the deterministic generator (seed 2026).
+
+From the repository root, regenerate it with:
+
+```bash
+python3 data/synthetic/generate_uniloop_data.py
+```
+
+See [data/synthetic/README.md](data/synthetic/README.md) for dataset and generator
+details.
+
+## Model
+
+`model/train_knn.ipynb` implements a user-based k-NN recommender by hand with
+pandas and NumPy; sklearn is used only for metrics. The match between two users
+is `1 - average(7 gaps)`. The seven gaps are for preferred color, preferred
+size, preferred seats, preferred drive type, trip purpose, hourly budget, and
+stars.
+
+The recommender keeps the K closest students, drops students who were never
+shown the vehicle, and takes the match-weighted average of their booked values.
+If nobody can vote, it uses the overall booked rate. `K = 200` was chosen on
+validation users.
+
+The separate test-user results were:
+
+| Method | Accuracy | ROC AUC |
+| --- | ---: | ---: |
+| k-NN (K = 200) | 67.4% | 0.739 |
+| Vehicle average | 58.3% | 0.553 |
+| Majority class | 58.4% | 0.500 |
+
+## App connection
+
+`recommender.js` loads `model/uniloop_knn.json` in the browser and calculates
+the app's recommendations. The Find My Best Match inputs include trip purpose
+and hourly budget.
 
 ## Demo behavior and core rules
 
@@ -23,3 +71,58 @@ Open URL:https://uniloop-ruddy.vercel.app
 - Added university student demo/sign-in onboarding, Athens university selection, working map zoom, vehicle filters, and price/battery sorting.
 - Persisted student demo state, rewards, ride history, and tour preferences.
 - Split the app into `index.html`, `styles.css`, and `script.js` for direct local and GitHub Pages use.
+
+## Issues fixed in this version
+
+- Training took over 24 minutes because similarities were recomputed. The
+  notebook now completes the relevant training selection in under 1 second.
+- Fixed invisible badge text.
+- Fixed the stretched map.
+- Fixed available counts to exclude locked cars.
+- Fixed the welcome screen appearing after refresh.
+- Fixed badges appearing on the wrong cars after sorting.
+- Fixed pending €2 ride discounts not changing the fare.
+- Improved mobile layout.
+
+## Known issues
+
+### 1. A car that breaks a chosen preference can still rank high
+
+**What it is:** A car can rank highly even if it breaks a chosen preference,
+for example an automatic car when Manual is chosen. k-NN ranks by similar
+students' votes, not by hard preference filters.
+
+**What we tried:** We tested K values from 10 to 400. The app shows which
+preferences each car matches and shows a note when no visible unlocked car
+matches all selected preferences.
+
+### 2. Some cars have few votes
+
+**What it is:** Some cars have few votes because each student saw about 5 of
+the 40 cars.
+
+**What we tried:** We chose K = 200 instead of a small K, use the overall
+booked rate if nobody can vote, and show the number of voters on each card.
+
+### 3. Synthetic data may not represent real students
+
+**What it is:** The model learned from synthetic data, so its accuracy does not
+prove that it works for real students.
+
+**What we tried:** We tested on separate students and compared k-NN with two
+baselines.
+
+### 4. Five-minute waitlist priority is only a demo reward
+
+**What it is:** Five-minute waitlist priority only deducts stars.
+
+**What we tried:** It remains a demo because the app has no real waitlist or
+server.
+
+### 5. Several important services are simulated
+
+**What it is:** GPS, payment, photo review, car locks, and student verification
+are simulated.
+
+**What we tried:** The prototype keeps these flows visible but does not connect
+them to real services.

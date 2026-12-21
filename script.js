@@ -85,6 +85,12 @@
     let totalTrips = savedState.totalTrips;
     let totalDistance = savedState.totalDistance;
     let starsBalance = savedState.stars;
+    let pendingRideDiscount = 0;
+    try {
+      pendingRideDiscount = Number(localStorage.getItem("uniloop_pending_ride_discount") || 0) > 0 ? 2 : 0;
+    } catch (error) {
+      pendingRideDiscount = 0;
+    }
     let selectedUniversity = savedState.university;
     let studentEmail = savedState.email;
     let loggedIn = savedState.loggedIn;
@@ -456,8 +462,12 @@
         vehicleList.append(empty);
       }
       const mapUnlocked = visibleVehicles.filter((vehicle) => vehicle.unlockStars <= starsBalance);
-      const mapCars = (hasPreferences() ? mapUnlocked : [...mapUnlocked].sort((a, b) => a.distance - b.distance)).slice(0, 12);
-      const safeMarkerPositions = [[10,18],[36,18],[63,18],[80,18],[10,48],[36,48],[63,48],[80,48],[10,78],[36,78],[63,78],[80,78]];
+      const mapCars = (recommendationsActive && knnModel
+        ? [...mapUnlocked].sort((first, second) => (modelScores[second.id]?.score || 0) - (modelScores[first.id]?.score || 0) || first.price - second.price)
+        : [...mapUnlocked].sort((a, b) => a.distance - b.distance)).slice(0, window.innerWidth <= 430 ? 6 : 12);
+      const safeMarkerPositions = window.innerWidth <= 430
+        ? [[14,24],[50,24],[86,24],[14,72],[50,72],[86,72]]
+        : [[10,18],[36,18],[63,18],[80,18],[10,48],[36,48],[63,48],[80,48],[10,78],[36,78],[63,78],[80,78]];
       mapCars.forEach((vehicle, markerIndex) => {
         const marker = document.createElement("button");
         marker.type = "button";
@@ -482,12 +492,14 @@
         heading.textContent = "Unlocked vehicles";
         vehicleList.append(heading);
       }
-      const topUnlocked = hasPreferences() ? unlocked[0] : null;
+      const modelTopUnlocked = knnModel
+        ? [...unlocked].sort((first, second) => (modelScores[second.id]?.score || 0) - (modelScores[first.id]?.score || 0) || first.price - second.price).slice(0, 3).map((vehicle) => vehicle.id)
+        : [];
       unlocked.forEach((vehicle) => {
         const modelResult = modelScores[vehicle.id];
-        const unlockedIndex = unlocked.findIndex((item) => item.id === vehicle.id);
-        const isTop = hasPreferences() && topUnlocked?.id === vehicle.id;
-        const isRecommended = hasPreferences() && unlockedIndex > 0 && unlockedIndex < 3;
+        const modelRank = modelTopUnlocked.indexOf(vehicle.id);
+        const isTop = hasPreferences() && knnModel && modelRank === 0;
+        const isRecommended = hasPreferences() && knnModel && modelRank > 0;
         const card = document.createElement("button");
         card.type = "button";
         card.className = `vehicle-card${isTop ? " top-match" : ""}`;
@@ -557,6 +569,7 @@
       document.getElementById("profile-stars").textContent = starsBalance;
       document.getElementById("reward-balance").textContent = `${starsBalance} αστέρια`;
       document.getElementById("redeem-discount").disabled = starsBalance < 50;
+      document.getElementById("redeem-discount").disabled = starsBalance < 50 || pendingRideDiscount > 0;
       document.getElementById("redeem-priority").disabled = starsBalance < 50;
       recomputeModelScores();
       if (typeof vehicleList !== "undefined" && vehicleList) renderVehicles();
@@ -588,7 +601,7 @@
         const detail = document.createElement("span");
         detail.textContent = `${ride.vehicle} · ${ride.date}`;
         const fare = document.createElement("span");
-        fare.textContent = `${formatCurrency(ride.cost)} · +${ride.stars} ★`;
+        fare.textContent = `${formatCurrency(ride.cost)}${ride.discount ? " · €2 discount applied" : ""} · +${ride.stars} ★`;
         row.append(detail, fare);
         historyList.append(row);
       });
@@ -823,6 +836,7 @@
       document.getElementById("confirm-belongings").checked = false;
       document.getElementById("return-lock-status").classList.add("hidden");
       document.getElementById("stars-receipt").hidden = true;
+      if (document.getElementById("discount-receipt")) document.getElementById("discount-receipt").hidden = true;
       document.getElementById("return-stars-receipt").hidden = true;
       setReturnStep(1);
       updateReturnRequirements();
@@ -905,7 +919,9 @@
       tripCompleted = true;
       updateTripUI();
       const elapsed = tripElapsedSeconds();
-      const cost = (elapsed / 60 * activeVehicle.price).toFixed(2);
+      const undiscountedCost = elapsed / 60 * activeVehicle.price;
+      const discountApplied = pendingRideDiscount > 0 ? Math.min(pendingRideDiscount, undiscountedCost) : 0;
+      const cost = Math.max(0, undiscountedCost - discountApplied);
       const starsEarned = returnRewardCredited ? 10 : 0;
       window.clearInterval(tripInterval);
       tripInterval = null;
@@ -918,11 +934,17 @@
       document.getElementById("summary-parking").textContent = document.getElementById("return-parking").selectedOptions[0].textContent;
       document.getElementById("summary-reward").textContent = starsEarned ? "AI-recommended drop-off" : t("receiptNoReward");
       document.getElementById("stars-receipt").hidden = !starsEarned;
+      document.getElementById("discount-receipt").hidden = discountApplied <= 0;
+      if (discountApplied > 0) document.getElementById("discount-receipt").textContent = `€${discountApplied.toFixed(2)} ride discount applied!`;
       document.getElementById("profile-trips").textContent = totalTrips;
       document.getElementById("profile-distance").textContent = `${formatNumber(totalDistance, 1)} χλμ.`;
       const date = new Intl.DateTimeFormat("el-GR", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }).format(new Date());
-      rideHistory.unshift({ vehicle: activeVehicle.name, date, cost: Number(cost), stars: starsEarned });
+      rideHistory.unshift({ vehicle: activeVehicle.name, date, cost: Number(cost.toFixed(2)), stars: starsEarned, discount: discountApplied });
       rideHistory.splice(20);
+      if (discountApplied > 0) {
+        pendingRideDiscount = 0;
+        try { localStorage.removeItem("uniloop_pending_ride_discount"); } catch (error) {}
+      }
       persistState();
       renderRewardBalance();
       renderHistory();
@@ -1027,7 +1049,15 @@
         showToast("You need 50 ★ to redeem a reward.");
         return;
       }
+      if (label === "€2 ride discount" && pendingRideDiscount > 0) {
+        showToast("A €2 ride discount is already pending.");
+        return;
+      }
       starsBalance -= 50;
+      if (label === "€2 ride discount") {
+        pendingRideDiscount = 2;
+        try { localStorage.setItem("uniloop_pending_ride_discount", "2"); } catch (error) {}
+      }
       persistState();
       renderRewardBalance();
       showToast(`${label} redeemed for 50 ★.`);
@@ -1048,6 +1078,8 @@
       selectedUniversity = "aueb";
       studentEmail = "";
       starsBalance = 0;
+      pendingRideDiscount = 0;
+      try { localStorage.removeItem("uniloop_pending_ride_discount"); } catch (error) {}
       totalTrips = 0;
       totalDistance = 0;
       rideHistory.splice(0);

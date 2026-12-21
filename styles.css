@@ -643,6 +643,23 @@
       .map-filter { top: 263px; right: auto; left: 12px; }
       .filter-button { padding-inline: 11px; }
       .profile-card { padding: 17px; }
+      .map-marker { min-width: 43px; width: 43px; height: 43px; min-height: 43px; padding: 5px; justify-content: center; }
+      .map-marker .marker-copy { display: none; }
+      .mobile-nav {
+        position: fixed;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        height: calc(62px + env(safe-area-inset-bottom));
+      }
+      body.garage-open .side-panel {
+        inset: 60px 0 calc(62px + env(safe-area-inset-bottom));
+      }
+      body.garage-open .vehicle-list {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow: auto;
+      }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
@@ -664,6 +681,7 @@
       transform: translateY(-8px);
       pointer-events: none;
     }
+    .welcome-screen[hidden] { display: none; }
     .welcome-active .app { display: none; }
     .welcome-content { width: min(620px, 100%); text-align: center; }
     .welcome-brand { display: inline-flex; align-items: center; justify-content: center; gap: 9px; color: var(--ink); font-size: 20px; font-weight: 800; letter-spacing: -.5px; }
